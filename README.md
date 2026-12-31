@@ -3,6 +3,19 @@
 A Go module for graph persistence, manipulation, and fast search,
 designed to scale from in-memory graphs to graphs that exceed RAM.
 
+## Fork usage
+
+In [qiankunli/GoGraph](https://github.com/qiankunli/GoGraph), `main` tracks upstream.
+The `release` branch adds `community.WeightedLeiden` and `search.ReversePostorder`,
+including their cancellable variants. Keep the upstream imports and pin the
+fork in the consuming module:
+
+```sh
+version=$(go list -m -f '{{.Version}}' github.com/qiankunli/GoGraph@release)
+go mod edit -replace="github.com/FlavioCFOliveira/GoGraph=github.com/qiankunli/GoGraph@$version"
+go mod tidy
+```
+
 ## Status
 
 **Current release: `v0.19.0`.** This is the project's **twenty-sixth
@@ -96,7 +109,7 @@ release does **not** establish.
 ### Search and analytics (`search/`)
 
 - `github.com/FlavioCFOliveira/GoGraph/search` — traversal and path-finding algorithms (BFS,
-  iterative DFS, Dijkstra, Bellman-Ford, A\*, bidirectional BFS,
+  iterative DFS, reverse postorder, Dijkstra, Bellman-Ford, A\*, bidirectional BFS,
   Yen k-shortest, topological sort (Kahn), Tarjan SCC, biconnected
   components, Eulerian path, APSP).
 - `github.com/FlavioCFOliveira/GoGraph/search/centrality` — Brandes betweenness, PageRank
@@ -524,7 +537,7 @@ graph/io/graphml          — GraphML XML reader and writer
 graph/io/dot              — Graphviz DOT writer
 graph/io/jsonl            — JSON Lines reader and writer
 
-search/                   — traversal and path-finding over CSR (BFS, DFS, Dijkstra,
+search/                   — traversal and path-finding over CSR (BFS, DFS, RPO, Dijkstra,
                             Bellman-Ford, A*, BiBFS, Yen, APSP, BCC, Eulerian, ...)
 search/centrality         — Brandes betweenness, PageRank, personalised PageRank
 search/community          — Leiden, weighted Leiden, label propagation
