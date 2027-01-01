@@ -35,7 +35,7 @@ CONFIG='{"config":{"protocol_version":"v1.0.0","scanner_name":"govulncheck","sca
 # measured against the module as it actually is rather than a magic number.
 "$GO" list ./... > "$work/pkgs.txt"
 ALL_ROOTS=$(python3 -c 'import json,sys; print(json.dumps([l.strip() for l in open(sys.argv[1]) if l.strip()]))' "$work/pkgs.txt")
-SBOM_FULL="{\"SBOM\":{\"go_version\":\"go1.27.1\",\"modules\":[{\"path\":\"github.com/FlavioCFOliveira/GoGraph\"},{\"path\":\"stdlib\",\"version\":\"v1.27.1\"}],\"roots\":$ALL_ROOTS}}"
+SBOM_FULL="{\"SBOM\":{\"go_version\":\"go1.27.1\",\"modules\":[{\"path\":\"github.com/qiankunli/GoGraph\"},{\"path\":\"stdlib\",\"version\":\"v1.27.1\"}],\"roots\":$ALL_ROOTS}}"
 
 # make_stub <name> <exit-code> <payload-file>  -> path to a fake govulncheck
 make_stub() {
@@ -116,7 +116,7 @@ expect_fail "empty-roots" "NO ANALYSIS HAPPENED" "$(make_stub s3 0 "$work/p3.jso
 
 # 4. A scan silently narrowed to one package - a pattern typo must not certify
 #    the module from a fraction of it.
-printf '%s\n%s\n' "$CONFIG" '{"SBOM":{"go_version":"go1.27.1","modules":[{"path":"github.com/FlavioCFOliveira/GoGraph"}],"roots":["github.com/FlavioCFOliveira/GoGraph/ds"]}}' > "$work/p4.json"
+printf '%s\n%s\n' "$CONFIG" '{"SBOM":{"go_version":"go1.27.1","modules":[{"path":"github.com/qiankunli/GoGraph"}],"roots":["github.com/qiankunli/GoGraph/ds"]}}' > "$work/p4.json"
 expect_fail "narrowed-scan" "were NOT scanned" "$(make_stub s4 0 "$work/p4.json")"
 
 # 5. The weaker -scan=module fallback dressed up as a full scan.

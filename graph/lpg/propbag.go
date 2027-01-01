@@ -7,7 +7,7 @@ import (
 	"slices"
 	"unsafe"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/scalarseam"
+	"github.com/qiankunli/GoGraph/internal/scalarseam"
 )
 
 // propbag.go — the per-node property bag's compact representation.

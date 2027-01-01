@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/testfs"
+	"github.com/qiankunli/GoGraph/internal/testfs"
 )
 
 // TestFS_RuleFiresAtTheChosenOccurrence: a rule lets Skip matching operations

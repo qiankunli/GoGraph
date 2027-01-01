@@ -47,10 +47,10 @@ package cypher
 // lazy node.
 
 import (
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/internal/scalarseam"
-	"github.com/FlavioCFOliveira/GoGraph/internal/temporalprop"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/internal/scalarseam"
+	"github.com/qiankunli/GoGraph/internal/temporalprop"
 )
 
 // lazyNodeSlot is one slot of a [pooledRowCtx]'s lazy-node arena: the lazy node

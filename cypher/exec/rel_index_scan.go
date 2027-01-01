@@ -32,8 +32,8 @@ package exec
 import (
 	"context"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // RelIndexHit is one relationship an index names: its handle and its stored

@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/publish"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/sample"
+	"github.com/qiankunli/GoGraph/bench/perf/publish"
+	"github.com/qiankunli/GoGraph/bench/perf/sample"
 )
 
 // publishCmd writes the release load-test section of a sample directory of

@@ -28,7 +28,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/exec"
+	"github.com/qiankunli/GoGraph/cypher/exec"
 )
 
 // boxedArcs is a K-multigraph over nodes 0..5: parallel edges in both directions,

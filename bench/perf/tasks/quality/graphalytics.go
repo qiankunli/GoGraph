@@ -10,13 +10,13 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/graphcore/csrfix"
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/internal/shapegen"
-	"github.com/FlavioCFOliveira/GoGraph/search"
-	"github.com/FlavioCFOliveira/GoGraph/search/centrality"
-	"github.com/FlavioCFOliveira/GoGraph/search/community"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/graphcore/csrfix"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/internal/shapegen"
+	"github.com/qiankunli/GoGraph/search"
+	"github.com/qiankunli/GoGraph/search/centrality"
+	"github.com/qiankunli/GoGraph/search/community"
 )
 
 // Graphalytics algorithms accepted by GraphalyticsCheck's algorithm: the

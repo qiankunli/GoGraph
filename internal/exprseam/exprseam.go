@@ -34,7 +34,7 @@ import (
 	"fmt"
 	"sync/atomic"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ast"
 )
 
 // bind holds the registered binder, a func(ast.Expression, *L) ast.Expression.

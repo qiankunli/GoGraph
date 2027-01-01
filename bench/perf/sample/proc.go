@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/report"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf/report"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // waitDelay bounds how long a cancelled child may take to exit after its

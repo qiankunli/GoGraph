@@ -8,8 +8,8 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/cypher"
 )
 
 func TestMain(m *testing.M) { goleak.VerifyTestMain(m) }

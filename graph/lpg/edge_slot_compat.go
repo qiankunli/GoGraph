@@ -28,10 +28,10 @@ package lpg
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
-	"github.com/FlavioCFOliveira/GoGraph/internal/edgepropseam"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgrestore"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/internal/edgepropseam"
+	"github.com/qiankunli/GoGraph/internal/lpgrestore"
 )
 
 // handlelessEdgePropReader is satisfied by every instantiation of *Graph and by

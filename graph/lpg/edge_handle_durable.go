@@ -44,8 +44,8 @@ package lpg
 import (
 	"math"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
 )
 
 // HasEdgeHandle reports whether the directed (src, dst) pair carries a

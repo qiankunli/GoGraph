@@ -37,7 +37,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/modtree"
+	"github.com/qiankunli/GoGraph/internal/modtree"
 )
 
 // Kind names the rule a [Finding] violates.

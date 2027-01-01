@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
-	"github.com/FlavioCFOliveira/GoGraph/internal/testbin"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/internal/testbin"
 )
 
 // updateCatalogue rewrites the generated catalogue of the framework guide:

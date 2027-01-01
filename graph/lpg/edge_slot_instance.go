@@ -53,11 +53,11 @@ package lpg
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
-	"github.com/FlavioCFOliveira/GoGraph/graph/mvcc"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgbuild"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgrestore"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph/mvcc"
+	"github.com/qiankunli/GoGraph/internal/lpgbuild"
+	"github.com/qiankunli/GoGraph/internal/lpgrestore"
 )
 
 const (

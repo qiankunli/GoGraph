@@ -7,7 +7,7 @@ package index
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // pairSubscriber records the replayed captures, as a relationship index would.

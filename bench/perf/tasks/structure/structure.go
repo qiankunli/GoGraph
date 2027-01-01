@@ -24,11 +24,11 @@ import (
 	"math"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/graphcore/csrfix"
-	"github.com/FlavioCFOliveira/GoGraph/ds"
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/search"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/graphcore/csrfix"
+	"github.com/qiankunli/GoGraph/ds"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/search"
 )
 
 var pkgs = []string{"search", "graph/csr"}

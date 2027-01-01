@@ -124,7 +124,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // MaxBuildLogChanges bounds the number of changes one [BuildLog] retains.

@@ -1,6 +1,6 @@
 package portalbase
 
-import "github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+import "github.com/qiankunli/GoGraph/cypher/expr"
 
 // sectionB returns section B of the question catalogue: spending analysis,
 // Q009–Q030 (docs/benchmarks/portalbase-questions.md § 5), in catalogue order.

@@ -15,9 +15,9 @@ package server
 //
 // # Why the message type is in the NAME and not in a label
 //
-// When these series were added, [github.com/FlavioCFOliveira/GoGraph/internal/metrics.Backend]
+// When these series were added, [github.com/qiankunli/GoGraph/internal/metrics.Backend]
 // took a name and a value and had no label dimension. Labels now exist as the
-// optional [github.com/FlavioCFOliveira/GoGraph/internal/metrics.LabelledBackend]
+// optional [github.com/qiankunli/GoGraph/internal/metrics.LabelledBackend]
 // extension (rmp #2201), but these names are already published and renaming a
 // live series is an observable change, so they keep the name-encoded form.
 // docs/metrics.md settled at the time what a
@@ -51,7 +51,7 @@ package server
 // that lands in ONE bucket, the way mvcc.StoreOther does: "not a store; the
 // bucket that keeps the cardinality bounded without losing the count".
 
-import "github.com/FlavioCFOliveira/GoGraph/bolt/proto"
+import "github.com/qiankunli/GoGraph/bolt/proto"
 
 // msgKind indexes the closed set of Bolt request message types for metric
 // purposes. It exists only to select a pre-built series name; it is not a

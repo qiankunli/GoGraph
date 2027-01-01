@@ -12,15 +12,15 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/feed"
-	benchfix "github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/graphcore/csrfix"
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/graph/csr"
-	"github.com/FlavioCFOliveira/GoGraph/search/centrality"
-	"github.com/FlavioCFOliveira/GoGraph/search/community"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/feed"
+	benchfix "github.com/qiankunli/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/graphcore/csrfix"
+	"github.com/qiankunli/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/graph/csr"
+	"github.com/qiankunli/GoGraph/search/centrality"
+	"github.com/qiankunli/GoGraph/search/community"
 )
 
 // Community-detection algorithms accepted by Modularity.
@@ -373,7 +373,7 @@ func moduleRoot(path string) (string, error) {
 	}
 	for {
 		b, err := os.ReadFile(filepath.Join(dir, "go.mod")) //nolint:gosec // G304: walking up to the module root
-		if err == nil && strings.HasPrefix(string(b), "module github.com/FlavioCFOliveira/GoGraph\n") {
+		if err == nil && strings.HasPrefix(string(b), "module github.com/qiankunli/GoGraph\n") {
 			return filepath.Join(dir, path), nil
 		}
 		parent := filepath.Dir(dir)

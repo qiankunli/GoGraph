@@ -10,11 +10,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/report"
-	"github.com/FlavioCFOliveira/GoGraph/internal/testbin"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/bench/perf/report"
+	"github.com/qiankunli/GoGraph/internal/testbin"
 )
 
 // Wrap returns a registry holding every property and task type of reg, each

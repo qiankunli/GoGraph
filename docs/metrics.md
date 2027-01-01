@@ -39,7 +39,7 @@ public blocking API".
 > the ones above and this one — as needing re-derivation before it is quoted.
 
 The metrics are emitted through the [`metrics.Backend`][pubmetrics]
-interface, exposed by the public `github.com/FlavioCFOliveira/GoGraph/metrics`
+interface, exposed by the public `github.com/qiankunli/GoGraph/metrics`
 package. The default backend is a no-op; the cost of an
 unconfigured metric site is two atomic loads and one `time.Now()`
 pair (~50ns per call site). Installing a `Backend` via
@@ -49,7 +49,7 @@ implements the `Backend` interface can wire GoGraph into its own
 `prometheus.Registry` without forcing `prometheus/client_golang`
 into the module graph.
 
-[pubmetrics]: https://pkg.go.dev/github.com/FlavioCFOliveira/GoGraph/metrics
+[pubmetrics]: https://pkg.go.dev/github.com/qiankunli/GoGraph/metrics
 
 ## Naming convention
 
@@ -853,13 +853,13 @@ fails loudly when a wired symbol stops emitting its expected name.
 
 The default backend is a stateless no-op. The module ships a
 ready-to-use Prometheus text-exposition-format backend through the
-public `github.com/FlavioCFOliveira/GoGraph/metrics` package with no
+public `github.com/qiankunli/GoGraph/metrics` package with no
 external dependencies:
 
 ```go
 import (
     "net/http"
-    "github.com/FlavioCFOliveira/GoGraph/metrics"
+    "github.com/qiankunli/GoGraph/metrics"
 )
 
 reg := metrics.NewPrometheusRegistry()
@@ -884,7 +884,7 @@ implement the `Backend` interface directly and install it via
 ```go
 import (
     "time"
-    "github.com/FlavioCFOliveira/GoGraph/metrics"
+    "github.com/qiankunli/GoGraph/metrics"
 )
 
 type myBackend struct{}

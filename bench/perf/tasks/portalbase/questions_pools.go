@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/cypher/expr"
 )
 
 // Parameter pools of docs/benchmarks/portalbase-questions.md § 3. Each pool is

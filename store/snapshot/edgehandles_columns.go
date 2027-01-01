@@ -49,7 +49,7 @@ import (
 	"io"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // Row-group bounds. The writer closes a group before any of them would be

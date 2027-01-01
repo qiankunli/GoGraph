@@ -14,7 +14,7 @@ package parser
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ast"
 )
 
 // collectNames returns every identifier the AST of q carries, keyed by position.

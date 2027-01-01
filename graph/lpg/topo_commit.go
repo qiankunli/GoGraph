@@ -1,6 +1,6 @@
 package lpg
 
-import "github.com/FlavioCFOliveira/GoGraph/graph/mvcc"
+import "github.com/qiankunli/GoGraph/graph/mvcc"
 
 // topo_commit.go — recording topology commits in publication order (rmp #3167).
 //

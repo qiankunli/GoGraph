@@ -7,7 +7,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bolt/packstream"
+	"github.com/qiankunli/GoGraph/bolt/packstream"
 )
 
 // TestCorpusRoundTrip checks the digest the codec tasks verify with: every

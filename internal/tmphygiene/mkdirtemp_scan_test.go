@@ -20,7 +20,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/modtree"
+	"github.com/qiankunli/GoGraph/internal/modtree"
 )
 
 // mkdirTempSite is one os.MkdirTemp call whose base directory is the empty

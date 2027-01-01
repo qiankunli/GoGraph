@@ -3,7 +3,7 @@ package lpg
 import (
 	"iter"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // Nodes enumerates visible nodes, including isolates. Keep the snapshot

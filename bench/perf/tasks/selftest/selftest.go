@@ -18,9 +18,9 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/feed"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/feed"
+	"github.com/qiankunli/GoGraph/bench/perf/fixture"
 )
 
 // ErrInjected is the failure SelfWork injects.

@@ -6,11 +6,11 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
-	"github.com/FlavioCFOliveira/GoGraph/store/recovery"
-	"github.com/FlavioCFOliveira/GoGraph/store/txn"
-	"github.com/FlavioCFOliveira/GoGraph/store/wal"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/store/recovery"
+	"github.com/qiankunli/GoGraph/store/txn"
+	"github.com/qiankunli/GoGraph/store/wal"
 )
 
 // walFileName is the WAL's file name inside a store directory. It is the name
@@ -198,7 +198,7 @@ func Open[N comparable, W any](dir string, opts Options[N, W]) (*Opened[N, W], e
 //  5. The [DB] teardown owner is assembled over the WAL, with the store's
 //     commit lock wired as the quiesce, followed by [Options.CloseOptions].
 //  6. The recovered adjacency is right-sized
-//     ([github.com/FlavioCFOliveira/GoGraph/graph/adjlist.AdjList.Compact]), so the
+//     ([github.com/qiankunli/GoGraph/graph/adjlist.AdjList.Compact]), so the
 //     growth slack recovery left is not resident for the store's life.
 //     A read-only open runs the same pass.
 //
@@ -323,7 +323,7 @@ func openCtx[N comparable, W any](ctx context.Context, dir string, opts Options[
 }
 
 // compactAdjacency right-sizes the recovered adjacency
-// ([github.com/FlavioCFOliveira/GoGraph/graph/adjlist.AdjList.Compact]) before the
+// ([github.com/qiankunli/GoGraph/graph/adjlist.AdjList.Compact]) before the
 // graph is handed to the caller. Recovery rebuilds every entry by appending, so
 // the topology columns and the edge-property columns keep the slack of
 // geometric growth. It would stay resident for the life of the store, and the

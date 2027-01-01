@@ -74,8 +74,8 @@ package exec
 // operator above observes order.
 
 import (
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // vlePruneMark is one discovered node's BFS label.

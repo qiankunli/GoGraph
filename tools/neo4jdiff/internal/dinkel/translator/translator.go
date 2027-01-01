@@ -13,9 +13,9 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/config"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/config"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
 	"github.com/sirupsen/logrus"
 )
 

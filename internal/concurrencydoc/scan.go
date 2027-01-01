@@ -28,7 +28,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/modtree"
+	"github.com/qiankunli/GoGraph/internal/modtree"
 )
 
 // excludedTopLevel lists repository top-level directories whose packages are

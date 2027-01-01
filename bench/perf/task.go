@@ -60,7 +60,7 @@ import (
 	"io"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
 )
 
 // Sentinel errors.

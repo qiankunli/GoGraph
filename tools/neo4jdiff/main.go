@@ -32,8 +32,8 @@ import (
 
 	"github.com/sirupsen/logrus"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/diffrun"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/target"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/diffrun"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/target"
 )
 
 // kindGoGraphHang is a GoGraph statement that outlived twice its context

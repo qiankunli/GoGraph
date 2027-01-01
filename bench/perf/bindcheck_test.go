@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
 )
 
 // nopTask does nothing and counts one.

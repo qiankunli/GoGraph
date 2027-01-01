@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/contention"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/contention"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // TestOpTaskVerifiesDoOutput: Verify hands Check exactly the output Do

@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/perftest"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
-	"github.com/FlavioCFOliveira/GoGraph/internal/testlayers"
+	"github.com/qiankunli/GoGraph/bench/perf/perftest"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/internal/testlayers"
 )
 
 // Shipped question scripts, run at scale tiny through the gograph-bench

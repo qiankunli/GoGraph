@@ -4,9 +4,9 @@ import (
 	"math/rand"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/config"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/config"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
 )
 
 // TestOpenCypher9LabelsOnly pins the GoGraph change to decideOnLabelMatchType

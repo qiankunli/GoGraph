@@ -10,7 +10,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
 
 	"pgregory.net/rapid"
 )

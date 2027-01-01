@@ -15,8 +15,8 @@ import (
 	"runtime/metrics"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/internal/memtrack"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/internal/memtrack"
 )
 
 // calibrationRows is the row count every calibration runs at (rmp #3378: 10^5).

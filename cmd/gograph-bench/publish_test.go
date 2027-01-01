@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/publish"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/publish"
 )
 
 var updatePublish = flag.Bool("update-publish", false, "rewrite testdata/publish/golden.md")

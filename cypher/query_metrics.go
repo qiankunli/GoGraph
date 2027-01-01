@@ -32,7 +32,7 @@ package cypher
 import (
 	"time"
 
-	cmetrics "github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	cmetrics "github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // Query-level series names; see the file comment.

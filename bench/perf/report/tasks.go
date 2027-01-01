@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // ErrNoReportSink is returned by a report task whose run does not stream to a

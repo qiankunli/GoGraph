@@ -6,7 +6,7 @@ some property types and functions, or provide their own additional functions.
 */
 package config
 
-import "github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+import "github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
 
 // The Config for OpenCypher query generation
 type Config struct {

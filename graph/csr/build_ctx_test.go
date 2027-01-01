@@ -11,7 +11,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
 )
 
 func ctxFixture(t *testing.T) *adjlist.AdjList[int, float64] {

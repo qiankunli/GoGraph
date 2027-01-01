@@ -48,8 +48,8 @@ package expr
 import (
 	"sync/atomic"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
-	"github.com/FlavioCFOliveira/GoGraph/internal/exprseam"
+	"github.com/qiankunli/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/internal/exprseam"
 )
 
 func init() {

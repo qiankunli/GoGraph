@@ -4,7 +4,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // BFSFrom visits the reachable vertices in breadth-first order. The caller

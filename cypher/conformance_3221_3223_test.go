@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/expr"
 )
 
 func TestRemoveSubscriptedPropertyTarget_3221(t *testing.T) {

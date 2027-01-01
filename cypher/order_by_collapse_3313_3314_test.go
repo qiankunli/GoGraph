@@ -21,7 +21,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/cypher"
 )
 
 // ob3314Run runs q and returns column col of every row joined by ",", or the

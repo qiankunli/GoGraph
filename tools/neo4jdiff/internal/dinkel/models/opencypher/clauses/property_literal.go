@@ -5,10 +5,10 @@ import (
 	"math"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/translator"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/translator/helperclauses"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/translator"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/translator/helperclauses"
 	"github.com/sirupsen/logrus"
 )
 

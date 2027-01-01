@@ -4,10 +4,10 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/translator"
 	"github.com/qdm12/reprint"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/translator"
 	"github.com/sirupsen/logrus"
 )
 

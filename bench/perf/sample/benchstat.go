@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // FindBenchstat returns path when it is non-empty, else the benchstat binary

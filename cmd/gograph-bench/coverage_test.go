@@ -17,14 +17,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
-	"github.com/FlavioCFOliveira/GoGraph/internal/testbin"
-	"github.com/FlavioCFOliveira/GoGraph/internal/testlayers"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/internal/testbin"
+	"github.com/qiankunli/GoGraph/internal/testlayers"
 )
 
-const modulePath = "github.com/FlavioCFOliveira/GoGraph"
+const modulePath = "github.com/qiankunli/GoGraph"
 
 // calledPackages parses `go tool covdata percent` output and returns the
 // module-relative packages with a non-zero statement coverage.

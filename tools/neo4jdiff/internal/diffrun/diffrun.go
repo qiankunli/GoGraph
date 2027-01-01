@@ -38,8 +38,8 @@ import (
 	"slices"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/gen"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/target"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/gen"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/target"
 )
 
 // Engine is one database under comparison.

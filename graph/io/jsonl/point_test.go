@@ -3,7 +3,7 @@ package jsonl
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // TestJSONL_PointCodec pins the JSON Lines form of a PropPoint, alone and as a

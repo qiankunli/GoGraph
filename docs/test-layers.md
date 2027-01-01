@@ -647,7 +647,7 @@ when a single test function mixes short-layer assertions with optional
 soak-only steps — call one of the helpers in `internal/testlayers`:
 
 ```go
-import "github.com/FlavioCFOliveira/GoGraph/internal/testlayers"
+import "github.com/qiankunli/GoGraph/internal/testlayers"
 
 func TestSomething(t *testing.T) {
     testlayers.RequireSoak(t)
@@ -1288,7 +1288,7 @@ release gate. This is the per-test analogue of the package-level
 
 ## Helpers reference
 
-`github.com/FlavioCFOliveira/GoGraph/internal/testlayers` exposes the runtime API. The package is
+`github.com/qiankunli/GoGraph/internal/testlayers` exposes the runtime API. The package is
 internal: it is consumed from elsewhere in this module and is not part
 of GoGraph's public surface.
 

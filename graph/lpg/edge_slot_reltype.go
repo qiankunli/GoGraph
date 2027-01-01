@@ -58,8 +58,8 @@ import (
 	"cmp"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
 )
 
 // slotHandleAt returns the stable handle of adjacency slot i, or 0 when the

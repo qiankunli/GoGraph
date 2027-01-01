@@ -8,7 +8,7 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/perftest"
+	"github.com/qiankunli/GoGraph/bench/perf/perftest"
 )
 
 func TestMain(m *testing.M) { goleak.VerifyTestMain(m) }

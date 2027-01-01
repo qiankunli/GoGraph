@@ -39,8 +39,8 @@ package cypher
 // the old plan, never a wrong answer.
 
 import (
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ir"
+	"github.com/qiankunli/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ir"
 )
 
 // collectPruneVLE returns the variable-length expands in plan that may use the

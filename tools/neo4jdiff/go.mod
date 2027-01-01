@@ -1,13 +1,13 @@
-module github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff
+module github.com/qiankunli/GoGraph/tools/neo4jdiff
 
 go 1.26
 
 toolchain go1.27.2
 
 require (
-	github.com/FlavioCFOliveira/GoGraph v0.0.0
 	github.com/neo4j/neo4j-go-driver/v5 v5.28.6
 	github.com/qdm12/reprint v0.0.0-20200326205758-722754a53494
+	github.com/qiankunli/GoGraph v0.0.0
 	github.com/sirupsen/logrus v1.10.2
 )
 
@@ -22,4 +22,4 @@ require (
 )
 
 // The harness always measures the GoGraph tree it sits in.
-replace github.com/FlavioCFOliveira/GoGraph => ../..
+replace github.com/qiankunli/GoGraph => ../..

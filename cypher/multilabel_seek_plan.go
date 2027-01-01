@@ -26,7 +26,7 @@ package cypher
 // serves falls through to those unchanged.
 
 import (
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ir"
+	"github.com/qiankunli/GoGraph/cypher/ir"
 )
 
 // leafLabels names every label a multi-label seek leaf requires: the scanned label

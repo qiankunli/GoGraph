@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // Text exposition format 0.0.4 grammar, as far as WriteText uses it.

@@ -62,8 +62,8 @@ import (
 	"errors"
 	"sync"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/mvcc"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/mvcc"
 )
 
 // ErrEdgeHandleNotFound is returned by every live by-handle write of [Graph]

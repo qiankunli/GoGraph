@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/target"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/target"
 )
 
 var testSnap = target.Snapshot{

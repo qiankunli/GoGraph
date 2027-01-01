@@ -8,15 +8,15 @@ its [clauses], generation [config.Config] and [schema.OpenCypherSchema].
 package opencypher
 
 import (
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/clauses"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/translator"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/clauses"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/seed"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/translator"
 
 	// Imports for docstring
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/config"
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/config"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/dinkel/models/opencypher/schema"
 )
 
 // RootClause of OpenCypher represents the root of the AST.

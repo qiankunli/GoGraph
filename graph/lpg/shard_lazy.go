@@ -1,6 +1,6 @@
 package lpg
 
-import "github.com/FlavioCFOliveira/GoGraph/graph"
+import "github.com/qiankunli/GoGraph/graph"
 
 // shard_lazy.go — structures an empty graph no longer allocates up front
 // (rmp #3168).

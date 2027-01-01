@@ -51,8 +51,8 @@ package lpg
 import (
 	"sync/atomic"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/mvcc"
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/graph/mvcc"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // ErrSnapshotTooOld is returned to a revocable reader or write transaction whose

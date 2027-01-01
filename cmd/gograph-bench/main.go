@@ -31,7 +31,7 @@ import (
 	"os"
 	"os/signal"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
 )
 
 func main() {

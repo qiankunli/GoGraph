@@ -44,7 +44,7 @@ package edgepropseam
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // byHandle holds the registered read, a

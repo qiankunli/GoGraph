@@ -3,7 +3,7 @@ package query
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // TestTemporalComparability_3186 pins how a PropTemporal takes part in WithRange

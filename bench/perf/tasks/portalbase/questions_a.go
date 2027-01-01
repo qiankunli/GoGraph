@@ -1,6 +1,6 @@
 package portalbase
 
-import "github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+import "github.com/qiankunli/GoGraph/cypher/expr"
 
 // sectionA returns section A of the question catalogue: lookups and dossiers,
 // Q001–Q008 (docs/benchmarks/portalbase-questions.md § 4), in catalogue order.

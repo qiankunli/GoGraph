@@ -208,7 +208,7 @@ export SOFT_BUDGET HARD_BUDGET PKG_HARD_BUDGET_OVERRIDES
 # measurements are in docs/test-layers.md. The filter is written inside the
 # test-short recipe, so `go list` runs only when that target runs and the recipe
 # still names $(PACKAGES), which internal/scriptgate requires of it.
-MODULE_PATH   := github.com/FlavioCFOliveira/GoGraph
+MODULE_PATH   := github.com/qiankunli/GoGraph
 EXAMPLES_PKGS := ./examples/...
 
 .PHONY: test-short
@@ -428,7 +428,7 @@ test-nightly: ## [layer: nightly] short + soak + nightly — race detector, -tag
 # ≥ 16 GB RAM; this subset remains useful for skipping the two memory-hungry
 # excluded packages.
 NIGHTLY_CI_PKGS := $(filter-out \
-	github.com/FlavioCFOliveira/GoGraph/search/extern, \
+	github.com/qiankunli/GoGraph/search/extern, \
 	$(shell $(GO) list -tags=soak,nightly ./...))
 
 .PHONY: test-nightly-ci

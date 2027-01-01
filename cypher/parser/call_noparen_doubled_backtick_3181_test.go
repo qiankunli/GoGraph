@@ -13,7 +13,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ast"
 )
 
 // zeroPositions clears every ast.Position reachable from v, so two ASTs that

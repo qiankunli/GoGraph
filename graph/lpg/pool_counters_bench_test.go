@@ -12,7 +12,7 @@ package lpg
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
 )
 
 // lockFreeApplier is a CommitApplier that asks for no shard lock and does no

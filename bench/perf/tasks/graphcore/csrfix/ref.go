@@ -4,7 +4,7 @@ import (
 	"container/heap"
 	"math"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // Adj is a reference adjacency built from arc lists by its own counting sort,

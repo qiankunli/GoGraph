@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
 )
 
 // verifiedOutsideDo are the task types whose result digest reads the whole
