@@ -43,6 +43,22 @@ func callees(ctx context.Context, snapshot cypher.GraphReader, name string) ([]s
 The [test reader](../cypher/reader_test.go) implements the interface and
 compares query results with an LPG graph containing the same relationships.
 
+## LPG snapshots
+
+Use the same read-only engine with a pinned LPG snapshot.
+
+```go
+snap := storage.BeginRead()
+defer storage.EndRead(snap)
+source := cypher.NewLPGReader(storage.ReadAt(snap))
+engine := cypher.NewReadOnlyEngine(source)
+```
+
+Construction assigns snapshot-local relationship IDs using one range per
+nonempty outgoing row. Property lookups resolve the original slot on demand.
+The first incoming traversal builds a reverse index. Release the reader before
+ending the snapshot. Use the transactional engine when writing to LPG.
+
 ## Execution
 
 Both engines build filters, projections, and row counts from the same logical

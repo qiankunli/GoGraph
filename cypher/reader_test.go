@@ -102,7 +102,7 @@ func (g *functionGraph) RelationshipProperties(id uint64) expr.MapValue {
 	return expr.MapValue{"line": expr.IntegerValue(id)}
 }
 
-func readRows(t *testing.T, g *functionGraph, q string) []map[string]any {
+func readRows(t *testing.T, g cypher.GraphReader, q string) []map[string]any {
 	t.Helper()
 	result, err := cypher.NewReadOnlyEngine(g).Run(t.Context(), q, map[string]expr.Value{"entry": expr.StringValue("main")})
 	if err != nil {
@@ -235,7 +235,8 @@ func TestReadOnlyGraphStop(t *testing.T) {
 
 // +case=The same query observes parallel calls and their stored endpoints through either source.
 func TestReadOnlyGraphLPGParity(t *testing.T) {
-	native := cypher.NewEngine(lpg.New[string, float64](adjlist.Config{Weightless: true}))
+	storage := lpg.New[string, float64](adjlist.Config{Weightless: true})
+	native := cypher.NewEngine(storage)
 	defer func() {
 		if err := native.Close(); err != nil {
 			t.Error(err)
@@ -251,6 +252,9 @@ func TestReadOnlyGraphLPGParity(t *testing.T) {
 	if err := setup.Close(); err != nil {
 		t.Fatal(err)
 	}
+	snap := storage.BeginRead()
+	defer storage.EndRead(snap)
+	view := cypher.NewLPGReader(storage.ReadAt(snap))
 	for _, q := range []string{
 		"MATCH (n:Function) RETURN n.name AS name ORDER BY name",
 		"MATCH (n:Function) RETURN count(n) AS total",
@@ -268,6 +272,9 @@ func TestReadOnlyGraphLPGParity(t *testing.T) {
 				t.Fatal(err)
 			}
 			want := collectReaderRows(t, result)
+			if got := readRows(t, view, q); !reflect.DeepEqual(got, want) {
+				t.Errorf("LPG reader %v, native %v", got, want)
+			}
 			got := readRows(t, &functionGraph{}, q)
 			if !reflect.DeepEqual(got, want) {
 				t.Fatalf("reader %v, LPG %v", got, want)
