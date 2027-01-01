@@ -7,6 +7,7 @@ import (
 	"github.com/FlavioCFOliveira/GoGraph/graph"
 	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
 	"github.com/FlavioCFOliveira/GoGraph/graph/csr"
+	"github.com/FlavioCFOliveira/GoGraph/graph/graphtest"
 	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
 )
 
@@ -17,6 +18,7 @@ func TestReaderCSR(t *testing.T) {
 		t.Fatal(got)
 	}
 	want := []graph.Arc{{From: 0, To: 1}, {From: 0, To: 1, Slot: 1}, {From: 1, To: 1}}
+	graphtest.CheckReader(t, reader, []graph.NodeID{0, 1, 2}, want)
 	if got := slices.Collect(reader.Incoming(1)); !slices.Equal(got, want) {
 		t.Fatal(got)
 	}
@@ -46,6 +48,7 @@ func TestReaderLPGSnapshot(t *testing.T) {
 		}
 	}
 	a, _ := g.AdjList().Mapper().Lookup("a")
+	alone, _ := g.AdjList().Mapper().Lookup("alone")
 	b, _ := g.AdjList().Mapper().Lookup("b")
 	snap := g.BeginRead()
 	defer g.EndRead(snap)
@@ -60,6 +63,7 @@ func TestReaderLPGSnapshot(t *testing.T) {
 		t.Fatal(got)
 	}
 	want := []graph.Arc{{From: a, To: b}, {From: a, To: b, Slot: 1}}
+	graphtest.CheckReader(t, old, []graph.NodeID{a, b, alone}, want)
 	if got := slices.Collect(old.Incoming(b)); !slices.Equal(got, want) {
 		t.Fatal(got)
 	}

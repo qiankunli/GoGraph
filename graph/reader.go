@@ -12,12 +12,18 @@ type Edge[N comparable] interface {
 	Target() N
 }
 
-// ForwardReader is the topology needed for forward traversal. Nodes includes
-// isolates. Unknown sources yield no edges. Each parallel edge is yielded once.
+// Successors provides outgoing edges for walks from known roots.
+// Unknown sources yield no edges. Yield each parallel edge once.
 // Keep the topology fixed throughout traversal, including nested iteration.
-type ForwardReader[N comparable, E Edge[N]] interface {
-	Nodes() iter.Seq[N]
+type Successors[N comparable, E Edge[N]] interface {
 	Outgoing(N) iter.Seq[E]
+}
+
+// ForwardReader adds enumeration of all nodes exactly once, including
+// isolates. Both endpoints of every edge belong to this set.
+type ForwardReader[N comparable, E Edge[N]] interface {
+	Successors[N, E]
+	Nodes() iter.Seq[N]
 }
 
 // Reader adds reverse traversal without changing the orientation or identity
