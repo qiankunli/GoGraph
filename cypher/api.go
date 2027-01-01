@@ -12501,7 +12501,11 @@ func buildOperatorRec(
 		// Unsupported operators must fail before any scan, including plans
 		// whose execution would otherwise require an LPG index or snapshot.
 		switch plan.(type) {
-		case *ir.AllNodesScan, *ir.NodeByLabelScan, *ir.Expand, *ir.Selection, *ir.Projection,
+		case *ir.AllNodesScan, *ir.NodeByLabelScan:
+			if schemaWidth(schema) != 0 {
+				return nil, unsupportedRead(plan)
+			}
+		case *ir.Expand, *ir.Selection, *ir.Projection, *ir.VarLengthExpand, *ir.NamedPath, *ir.OptionalApply, *ir.Argument,
 			*ir.EagerAggregation, *ir.Sort, *ir.Top, *ir.Skip, *ir.Limit, *ir.Distinct:
 		default:
 			return nil, unsupportedRead(plan)
@@ -12816,7 +12820,11 @@ func buildOperatorRec(
 		}
 
 		if source != nil {
-			return source.expand(p, child, schema)
+			op, err := source.expand(p, child, schema)
+			if err == nil {
+				bopts.expandTripletSeq = append(bopts.expandTripletSeq, pathChainStep{srcCol: schema[p.FromVar], edgeCol: schema[p.RelVar], dstCol: schema[p.ToVar]})
+			}
+			return op, err
 		}
 		// Record the column index of the source var BEFORE we add new columns so
 		// that inputCol correctly points at the source node in the child row.
@@ -13412,10 +13420,6 @@ func buildOperatorRec(
 		if op, ok := tryBuildCountRows(p, child, schema, bopts); ok {
 			return op, nil
 		}
-		if source != nil {
-			// Only count(*) and proven non-null counts reduce to CountRows.
-			return nil, unsupportedRead(p)
-		}
 		var aggG *lpg.ReadView[string, float64]
 		if lw, ok := walker.(*lpgNodeWalker); ok {
 			aggG = lw.g
@@ -13685,6 +13689,10 @@ func buildOperatorRec(
 			return nil, err
 		}
 
+		if source != nil {
+			return source.paths(p, child, schema)
+		}
+
 		fromCol := 0
 		if col, ok := schema[p.FromVar]; ok {
 			fromCol = col
@@ -13816,6 +13824,10 @@ func buildOperatorRec(
 		if err != nil {
 			return nil, err
 		}
+		if source != nil {
+			return source.namedPath(p, child, schema, bopts.expandTripletSeq[startIdx:])
+		}
+
 		if bopts == nil || p.PathName == "" {
 			return child, nil
 		}

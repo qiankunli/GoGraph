@@ -61,7 +61,7 @@ ending the snapshot. Use the transactional engine when writing to LPG.
 
 ## Execution
 
-Both engines build filters, projections, and row counts from the same logical
+Both engines build filters, projections, optional matches, and aggregates from the same logical
 plan. The reader supplies scans, adjacency expansion, and entity values. Scalar
 access uses the shared expression binder. A bare entity in the result owns its
 properties. The common projection guard can stop an oversized row before later
@@ -70,19 +70,30 @@ columns are evaluated. In that case `errors.Is` recognises both
 
 ## Query boundary
 
-The external reader supports a single fixed-length MATCH path, including
-multiple hops, node labels, relationship types, WHERE, scalar expressions,
-parameters, entity projections, DISTINCT, ORDER BY, SKIP and LIMIT. The
-shared planner also runs ungrouped `count(*)` and counts of variables it can
-prove non-null. A scan
-starts with `Nodes()`, so a selective predicate can still visit every node.
-Sorting can require extra projected entities. The engine buffers result rows
-under the same per-result row and byte limits as the native engine.
+Start with one MATCH path, optionally followed by correlated OPTIONAL MATCH
+clauses. A path can contain fixed hops or a single bounded variable-length
+expansion. Named paths expose nodes in traversal order and relationships in
+stored orientation. Within a path a node may recur, but a relationship ID can
+only be used once. Parallel edges count as separate relationships.
+
+```cypher
+MATCH p=(a:Function)-[:calls*1..3]->(b:Function)
+WITH a.name AS caller, count(DISTINCT b) AS targets
+WHERE targets > 1
+RETURN caller, targets ORDER BY targets DESC
+```
+
+Scans start with Nodes(), so a selective predicate can still visit every
+node. Bounded expansion walks adjacency depth-first and honours the shared
+per-row and aggregate traversal limits. Use ORDER BY when order matters.
+The engine supports label and type filters, WHERE, parameters, projections,
+grouped aggregates, DISTINCT, SKIP and LIMIT. It buffers results under the
+same row and byte limits as the native engine.
 
 Writes and schema updates return `cypher.ErrWriteInReadOnlyTx`. Unsupported
-plans such as variable-length expansion, grouped aggregation, subqueries, procedures,
-and optional matches return `cypher.ErrUnsupportedReadPlan`. Use
-[the LPG engine](cypher.md) for the full query language and transactional storage.
+plans, including unbounded and mixed variable-length paths, subqueries and
+procedures, return `cypher.ErrUnsupportedReadPlan` before a scan starts.
+The [LPG engine](cypher.md) supports the full transactional query language.
 
 ## Reading topology without Cypher
 
