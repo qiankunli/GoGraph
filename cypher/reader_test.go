@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/FlavioCFOliveira/GoGraph/cypher"
+	"github.com/FlavioCFOliveira/GoGraph/cypher/exec"
 	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
 	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
 	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
@@ -188,7 +189,9 @@ func TestReadOnlyGraphRejectsBeforeScan(t *testing.T) {
 		{"MATCH (n) WHERE (n)-->() RETURN n", cypher.ErrUnsupportedReadPlan},
 		{"OPTIONAL MATCH (n) RETURN n", cypher.ErrUnsupportedReadPlan},
 		{"PROFILE MATCH (n) RETURN n", cypher.ErrUnsupportedReadPlan},
-		{"MATCH (n) RETURN count(n)", cypher.ErrUnsupportedReadPlan},
+		{"MATCH (n) RETURN count(DISTINCT n)", cypher.ErrUnsupportedReadPlan},
+		{"MATCH (n) RETURN sum(n.x)", cypher.ErrUnsupportedReadPlan},
+		{"MATCH (n) WITH n RETURN n", cypher.ErrUnsupportedReadPlan},
 	} {
 		_, err := cypher.NewReadOnlyEngine(g).Run(t.Context(), tc.query, nil)
 		if !errors.Is(err, tc.err) || g.visits != 0 {
@@ -221,6 +224,9 @@ func TestReadOnlyGraphStop(t *testing.T) {
 			_ = r.Close()
 		}
 		cancel()
+		if errors.Is(expected, cypher.ErrResultBytesExceeded) && !errors.Is(err, exec.ErrProjectionRowTooLarge) {
+			t.Errorf("missing shared projection guard: %v", err)
+		}
 		if !errors.Is(err, expected) || g.closed != 1 {
 			t.Errorf("want %v, got %v, closed %d", expected, err, g.closed)
 		}
@@ -247,6 +253,11 @@ func TestReadOnlyGraphLPGParity(t *testing.T) {
 	}
 	for _, q := range []string{
 		"MATCH (n:Function) RETURN n.name AS name ORDER BY name",
+		"MATCH (n:Function) RETURN count(n) AS total",
+		"MATCH (a)-[r:calls]->(b) RETURN a.name AS a, r.line AS r, b.name AS b ORDER BY r",
+		"MATCH (n:Function) WHERE n.name = 'absent' RETURN count(*) AS total",
+		"MATCH (n)-[r:calls]->(m) WHERE r.line > 20 RETURN count(*) AS total",
+		"MATCH (n)-[r:calls]->(m) WHERE n.name = 'main' RETURN n.name AS src, m.name AS dst, r.line AS site ORDER BY site DESC LIMIT 1",
 		"MATCH (a)<-[r:calls]-(b) WHERE r.line IN [19,22] RETURN a.name AS dst, b.name AS src, r.line AS line ORDER BY line",
 		"MATCH (a)-[:calls]->(b)-[:in_file]->(f) RETURN a.name AS src, f.name AS dst ORDER BY src, dst",
 		"MATCH (a)-[r]->(b) RETURN type(r) AS kind, startNode(r).name AS src, endNode(r).name AS dst ORDER BY kind, src, dst",
@@ -262,5 +273,13 @@ func TestReadOnlyGraphLPGParity(t *testing.T) {
 				t.Fatalf("reader %v, LPG %v", got, want)
 			}
 		})
+	}
+}
+
+func TestReadOnlyGraphCountRows(t *testing.T) {
+	source := &functionGraph{}
+	rows := readRows(t, source, "MATCH ()-[r:calls]->() WHERE r.line > 20 RETURN count(*) AS total")
+	if len(rows) != 1 || rows[0]["total"] != expr.IntegerValue(2) || source.whole != 0 {
+		t.Fatalf("count %v, whole property reads %d", rows, source.whole)
 	}
 }

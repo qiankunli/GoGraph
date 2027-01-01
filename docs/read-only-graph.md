@@ -43,17 +43,28 @@ func callees(ctx context.Context, snapshot cypher.GraphReader, name string) ([]s
 The [test reader](../cypher/reader_test.go) implements the interface and
 compares query results with an LPG graph containing the same relationships.
 
+## Execution
+
+Both engines build filters, projections, and row counts from the same logical
+plan. The reader supplies scans, adjacency expansion, and entity values. Scalar
+access uses the shared expression binder. A bare entity in the result owns its
+properties. The common projection guard can stop an oversized row before later
+columns are evaluated. In that case `errors.Is` recognises both
+`cypher.ErrResultBytesExceeded` and `exec.ErrProjectionRowTooLarge`.
+
 ## Query boundary
 
 The external reader supports a single fixed-length MATCH path, including
 multiple hops, node labels, relationship types, WHERE, scalar expressions,
-parameters, entity projections, DISTINCT, ORDER BY, SKIP and LIMIT. A scan
+parameters, entity projections, DISTINCT, ORDER BY, SKIP and LIMIT. The
+shared planner also runs ungrouped `count(*)` and counts of variables it can
+prove non-null. A scan
 starts with `Nodes()`, so a selective predicate can still visit every node.
 Sorting can require extra projected entities. The engine buffers result rows
 under the same per-result row and byte limits as the native engine.
 
 Writes and schema updates return `cypher.ErrWriteInReadOnlyTx`. Unsupported
-plans such as variable-length expansion, aggregation, subqueries, procedures,
+plans such as variable-length expansion, grouped aggregation, subqueries, procedures,
 and optional matches return `cypher.ErrUnsupportedReadPlan`. Use
 [the LPG engine](cypher.md) for the full query language and transactional storage.
 

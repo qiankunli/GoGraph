@@ -74,7 +74,7 @@ func (e ReadOnlyEngine) WithResultLimits(rows, bytes int64) *ReadOnlyEngine {
 }
 
 // Run supports labelled scans, fixed-length patterns, predicates, projections,
-// DISTINCT, ORDER BY, SKIP and LIMIT. Close the result after checking Result.Err.
+// row counts, DISTINCT, ORDER BY, SKIP and LIMIT. Close the result after checking Result.Err.
 func (e *ReadOnlyEngine) Run(ctx context.Context, query string, params map[string]expr.Value) (*Result, error) {
 	if e.source == nil {
 		return nil, errors.New("cypher: missing graph reader")
@@ -114,16 +114,21 @@ func (e *ReadOnlyEngine) Run(ctx context.Context, query string, params map[strin
 	if err := sema.CheckParams(sema.InferParamTypes(plan), params); err != nil {
 		return nil, err
 	}
-	b := &readerPlan{GraphReader: e.source, params: params}
-	b.reg = newNowAwareRegistry(&graphAwareRegistry{delegate: funcs.DefaultRegistry, node: b.node}, time.Now())
+	b := &readerSource{GraphReader: e.source}
+	reg := newNowAwareRegistry(&graphAwareRegistry{delegate: funcs.DefaultRegistry, node: b.node}, time.Now())
 	opts := &buildOpts{reader: b, queryCtx: ctx, maxResultRows: e.rows, maxResultBytes: e.bytes}
 
-	op, cols, err := buildPlanEngine(plan, nil, nil, b.reg, params, nil, nil, opts)
+	op, cols, err := buildPlanEngine(plan, nil, nil, reg, params, nil, nil, opts)
 	if err != nil {
 		return nil, err
 	}
 	result := newResultWithLimit(exec.Run(ctx, op, cols), cols, nil, nil, nil, e.rows, e.bytes)
 	result.materialize()
+	// A single oversized projected row now trips the shared operator guard
+	// before the result drain. Preserve both error identities for callers.
+	if err := result.Err(); errors.Is(err, exec.ErrProjectionRowTooLarge) {
+		result.rowsErr = fmt.Errorf("%w: %w", ErrResultBytesExceeded, err)
+	}
 	return result, nil
 }
 
@@ -142,7 +147,7 @@ func checkReaderQuery(q ast.Query) error {
 			if v != path || v.Variable != nil || v.Shortest != ast.ShortestNone {
 				return fmt.Errorf("%w: path expression", ErrUnsupportedReadPlan)
 			}
-		case *ast.OptionalMatch, *ast.ExistsSubquery, *ast.CountSubquery, *ast.CollectSubquery, *ast.PatternComprehension, *ast.Call, *ast.CallSubquery:
+		case *ast.With, *ast.OptionalMatch, *ast.ExistsSubquery, *ast.CountSubquery, *ast.CollectSubquery, *ast.PatternComprehension, *ast.Call, *ast.CallSubquery:
 			return fmt.Errorf("%w: %T", ErrUnsupportedReadPlan, n)
 		}
 	}
@@ -153,60 +158,12 @@ func unsupportedRead(p ir.LogicalPlan) error {
 	return fmt.Errorf("%w: %T", ErrUnsupportedReadPlan, p)
 }
 
-// readerPlan binds snapshot IDs until an expression actually observes an
-// entity. The regular result operators own sorting, limits and column layout.
-type readerPlan struct {
-	GraphReader
-	params map[string]expr.Value
-	names  []string
-	reg    expr.FunctionRegistry
-}
+// readerSource supplies graph access to the shared operator builder. Its
+// rows carry identity and endpoints until the common expression binder
+// requests properties or a result column needs a complete entity.
+type readerSource struct{ GraphReader }
 
-func (b *readerPlan) project(ctx context.Context, p *ir.Projection, schema map[string]int) (exec.Operator, error) {
-	child, err := b.match(ctx, p.Child)
-	if err != nil {
-		return nil, err
-	}
-	items := make([]exec.ProjectionItem, len(p.Items))
-	for i, item := range p.Items {
-		if item.Expr == nil {
-			return nil, unsupportedRead(p)
-		}
-		schema[item.Name] = i
-		items[i] = exec.ProjectionItem{Alias: item.Name, Eval: b.evaluate(ctx, item.Expr)}
-	}
-	return exec.NewProject(child, items)
-}
-
-func (b *readerPlan) match(ctx context.Context, plan ir.LogicalPlan) (exec.Operator, error) {
-	switch p := plan.(type) {
-	case *ir.AllNodesScan:
-		b.names = append(b.names, p.NodeVar)
-		return b.scan(""), nil
-	case *ir.NodeByLabelScan:
-		b.names = append(b.names, p.NodeVar)
-		return b.scan(p.Label), nil
-	case *ir.Selection:
-		if p.PredicateExpr == nil {
-			return nil, unsupportedRead(plan)
-		}
-		child, err := b.match(ctx, p.Child)
-		if err != nil {
-			return nil, err
-		}
-		return exec.NewFilter(child, b.evaluate(ctx, p.PredicateExpr)), nil
-	case *ir.Expand:
-		child, err := b.match(ctx, p.Child)
-		if err != nil {
-			return nil, err
-		}
-		return b.expand(p, child)
-	default:
-		return nil, unsupportedRead(plan)
-	}
-}
-
-func (b *readerPlan) scan(label string) exec.Operator {
+func (b *readerSource) scan(label string) exec.Operator {
 	return &readerRows{rows: func(ctx context.Context, yield func(exec.Row, error) bool) {
 		for id := range b.Nodes() {
 			if err := ctx.Err(); err != nil {
@@ -223,20 +180,22 @@ func (b *readerPlan) scan(label string) exec.Operator {
 	}}
 }
 
-func (b *readerPlan) expand(p *ir.Expand, child exec.Operator) (exec.Operator, error) {
-	from := slices.Index(b.names, p.FromVar)
-	if from < 0 || p.PathVar != "" {
+func (b *readerSource) expand(p *ir.Expand, child exec.Operator, schema map[string]int) (exec.Operator, error) {
+	from, ok := schema[p.FromVar]
+	if !ok || p.PathVar != "" {
 		return nil, unsupportedRead(p)
 	}
 	siblings := make([]int, 0, len(p.SiblingRelVars))
 	for _, name := range p.SiblingRelVars {
-		col := slices.Index(b.names, name)
-		if col < 0 {
+		col, ok := schema[name]
+		if !ok {
 			return nil, unsupportedRead(p)
 		}
 		siblings = append(siblings, col)
 	}
-	b.names = append(b.names, p.RelVar, p.ToVar)
+	base := schemaWidth(schema)
+	schema[p.RelVar] = base
+	schema[p.ToVar] = base + 1
 	return &readerRows{child: child, rows: func(ctx context.Context, yield func(exec.Row, error) bool) {
 		var row exec.Row
 		for {
@@ -281,7 +240,7 @@ func (b *readerPlan) expand(p *ir.Expand, child exec.Operator) (exec.Operator, e
 	}}, nil
 }
 
-func (b *readerPlan) incident(id uint64, dir ir.Direction) iter.Seq[Relationship] {
+func (b *readerSource) incident(id uint64, dir ir.Direction) iter.Seq[Relationship] {
 	return func(yield func(Relationship) bool) {
 		if dir != ir.DirectionIncoming {
 			for r := range b.Outgoing(id) {
@@ -343,55 +302,51 @@ func (r *readerRows) Close() error {
 	return nil
 }
 
-func (b *readerPlan) node(id uint64) expr.NodeValue {
+func (b *readerSource) node(id uint64) expr.NodeValue {
 	return expr.NodeValue{ID: id, Labels: b.NodeLabels(id), Properties: b.NodeProperties(id)}
 }
 
-func (b *readerPlan) HasNodeLabel(id uint64, label string) bool {
+func (b *readerSource) HasNodeLabel(id uint64, label string) bool {
 	return slices.Contains(b.NodeLabels(id), label)
 }
 
-func (b *readerPlan) RelProperty(src expr.RelSource, key string) (expr.Value, bool) {
+func (b *readerSource) RelProperty(src expr.RelSource, key string) (expr.Value, bool) {
 	return b.RelationshipProperty(src.Handle, key)
 }
 
-func (b *readerPlan) evaluate(ctx context.Context, x ast.Expression) func(exec.Row) (expr.Value, error) {
-	layout := expr.NewRowLayout(b.names)
-	uses, all := analyseNodeScalarUse(x)
-	names := b.names
-	return func(row exec.Row) (expr.Value, error) {
-		slots := make([]expr.Value, len(names))
-		for i, name := range names {
-			u := uses[name]
-			if !all && u == nil {
-				continue
+// bind applies the same scalar-use analysis as the LPG path. A nil use
+// requires a complete entity, e.g. a bare RETURN or an opaque expression.
+func (b *readerSource) bind(value expr.Value, u *nodeScalarUse, arena *pooledRowCtx) expr.Value {
+	lazy := u != nil && !u.needsWholeNode && !u.hasScalarFnNeed()
+	properties := u == nil || u.needsWholeNode || u.needsKeyNames || len(u.keys) > 0 || len(u.presenceKeys) > 0
+	switch v := value.(type) {
+	case expr.NodeValue:
+		if lazy {
+			if arena != nil {
+				return arena.borrowLazy(v.ID, b)
 			}
-			lazy := !all && !u.needsWholeNode && !u.hasScalarFnNeed()
-			properties := all || u.needsWholeNode || u.needsKeyNames || len(u.keys) > 0 || len(u.presenceKeys) > 0
-			switch v := row[i].(type) {
-			case expr.NodeValue:
-				if lazy {
-					slots[i] = expr.NewLazyNodeValue(v.ID, b)
-					continue
-				}
-				if properties {
-					v.Properties = b.NodeProperties(v.ID)
-				}
-				if all || u.needsWholeNode || u.needsLabels || u.needsLabelList {
-					v.Labels = b.NodeLabels(v.ID)
-				}
-				slots[i] = v
-			case expr.RelationshipValue:
-				if lazy {
-					slots[i] = expr.NewLazyRelationshipValue(v.ID, v.Type, expr.RelSource{Handle: v.ID, ByHandle: true}, b)
-					continue
-				}
-				if properties {
-					v.Properties = b.RelationshipProperties(v.ID)
-				}
-				slots[i] = v
-			}
+			return expr.NewLazyNodeValue(v.ID, b)
 		}
-		return expr.EvalWith(ctx, x, expr.NewRowContext(layout, slots), b.params, b.reg, nil, nil)
+		if properties {
+			v.Properties = b.NodeProperties(v.ID)
+		}
+		if u == nil || u.needsWholeNode || u.needsLabels || u.needsLabelList {
+			v.Labels = b.NodeLabels(v.ID)
+		}
+		return v
+	case expr.RelationshipValue:
+		if lazy {
+			src := expr.RelSource{Handle: v.ID, ByHandle: true}
+			if arena != nil {
+				return arena.borrowLazyRel(v.ID, v.Type, src, b)
+			}
+			return expr.NewLazyRelationshipValue(v.ID, v.Type, src, b)
+		}
+		if properties {
+			v.Properties = b.RelationshipProperties(v.ID)
+		}
+		return v
+	default:
+		return value
 	}
 }
