@@ -56,3 +56,17 @@ Writes and schema updates return `cypher.ErrWriteInReadOnlyTx`. Unsupported
 plans such as variable-length expansion, aggregation, subqueries, procedures,
 and optional matches return `cypher.ErrUnsupportedReadPlan`. Use
 [the LPG engine](cypher.md) for the full query language and transactional storage.
+
+## Reading topology without Cypher
+
+Use `graph.ForwardReader[N, E]` for node and outgoing edge iteration.
+`graph.Reader[N, E]` adds incoming edges. Edges expose their stored source
+and target while keeping the caller's own identity and payload.
+`cypher.GraphReader` embeds this contract and adds property access.
+
+CSR and LPG read views implement the forward contract. Use
+`reader := graph.WithIncoming(view)` to index incoming edges on first use.
+The index borrows a fixed source. Keep an LPG snapshot pinned until all
+iteration finishes and discard the index with that snapshot. CSR enumerates
+all row IDs, including empty rows. Choose the LPG view when sparse mapper
+holes must be distinguished from isolated nodes.
