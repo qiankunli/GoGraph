@@ -88,7 +88,9 @@ node. Bounded expansion walks adjacency depth-first and honours the shared
 per-row and aggregate traversal limits. Use ORDER BY when order matters.
 The engine supports label and type filters, WHERE, parameters, projections,
 grouped aggregates, DISTINCT, SKIP and LIMIT. It buffers results under the
-same row and byte limits as the native engine.
+same row and byte limits as the native engine. Set `WithBufferLimits` to cap
+items collected per group and bytes shared by concurrently open results.
+Close each result to release its share of the engine budget.
 
 Writes and schema updates return `cypher.ErrWriteInReadOnlyTx`. Unsupported
 plans, including unbounded and mixed variable-length paths, subqueries and

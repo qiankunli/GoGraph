@@ -56,8 +56,10 @@ var ErrUnsupportedReadPlan = errors.New("cypher: unsupported external graph read
 // ReadOnlyEngine executes Cypher directly over a caller-owned snapshot.
 // It holds no storage, transaction state or copy of the graph.
 type ReadOnlyEngine struct {
-	source      GraphReader
-	rows, bytes int64
+	source       GraphReader
+	rows, bytes  int64
+	collectItems int
+	globalMem    *globalMemBudget
 }
 
 // NewReadOnlyEngine uses the same result limits as NewEngine.
@@ -70,6 +72,18 @@ func NewReadOnlyEngine(source GraphReader) *ReadOnlyEngine {
 // to explicitly disable the corresponding limit.
 func (e ReadOnlyEngine) WithResultLimits(rows, bytes int64) *ReadOnlyEngine {
 	e.rows, e.bytes = resolveMaxResultRows(rows), resolveMaxResultBytes(bytes)
+	return &e
+}
+
+// WithBufferLimits returns a new engine with the native per-group collection
+// limit and a shared byte ceiling across concurrent open results. Zero selects
+// the corresponding native default. Close each result to release its charge.
+func (e ReadOnlyEngine) WithBufferLimits(collectItems int, globalBytes int64) *ReadOnlyEngine {
+	e.collectItems = collectItems
+	e.globalMem = nil
+	if limit := resolveGlobalMaxResultBytes(globalBytes); limit > 0 {
+		e.globalMem = &globalMemBudget{limit: limit}
+	}
 	return &e
 }
 
@@ -115,13 +129,14 @@ func (e *ReadOnlyEngine) Run(ctx context.Context, query string, params map[strin
 	}
 	b := &readerSource{GraphReader: e.source}
 	reg := newNowAwareRegistry(&graphAwareRegistry{delegate: funcs.DefaultRegistry, node: b.node}, time.Now())
-	opts := &buildOpts{reader: b, queryCtx: ctx, maxResultRows: e.rows, maxResultBytes: e.bytes}
+	opts := &buildOpts{reader: b, queryCtx: ctx, maxCollectItems: e.collectItems, maxResultRows: e.rows, maxResultBytes: e.bytes}
 
 	op, cols, err := buildPlanEngine(plan, nil, nil, reg, params, nil, nil, opts)
 	if err != nil {
 		return nil, err
 	}
 	result := newResultWithLimit(exec.Run(ctx, op, cols), cols, nil, nil, nil, e.rows, e.bytes)
+	result.globalMem = e.globalMem
 	result.materialize()
 	// A single oversized projected row now trips the shared operator guard
 	// before the result drain. Preserve both error identities for callers.

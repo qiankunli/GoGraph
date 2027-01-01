@@ -12,6 +12,7 @@ import (
 	"github.com/qiankunli/GoGraph/cypher"
 	"github.com/qiankunli/GoGraph/cypher/exec"
 	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/funcs"
 	"github.com/qiankunli/GoGraph/graph/adjlist"
 	"github.com/qiankunli/GoGraph/graph/lpg"
 )
@@ -360,5 +361,40 @@ func TestReadOnlyGraphPathCancellation(t *testing.T) {
 	}
 	if !errors.Is(err, context.Canceled) || !g.closed || g.functionGraph.closed != 1 {
 		t.Fatalf("got %v, closed %v/%d", err, g.closed, g.functionGraph.closed)
+	}
+}
+
+// +case=Both aggregate inputs and concurrent open results respect their budgets.
+func TestReadOnlyGraphBufferLimits(t *testing.T) {
+	engine := cypher.NewReadOnlyEngine(&functionGraph{}).WithBufferLimits(2, 6000)
+	run := func(q string) *cypher.Result {
+		t.Helper()
+		r, err := engine.Run(t.Context(), q, map[string]expr.Value{"blob": expr.StringValue(string(make([]byte, 4096)))})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = r.Close() })
+		return r
+	}
+	if err := run("MATCH (n) RETURN collect(n.name) AS names").Err(); !errors.Is(err, funcs.ErrCollectItemsExceeded) {
+		t.Fatal(err)
+	}
+	const q = "MATCH (n) RETURN $blob AS blob LIMIT 1"
+	first := run(q)
+	if err := first.Err(); err != nil {
+		t.Fatal(err)
+	}
+	second := run(q)
+	if err := second.Err(); !errors.Is(err, cypher.ErrGlobalMemoryExceeded) {
+		t.Fatal(err)
+	}
+	if err := second.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := first.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := run(q).Err(); err != nil {
+		t.Fatal(err)
 	}
 }
