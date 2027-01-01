@@ -278,7 +278,7 @@ type vleRelInfo struct {
 }
 
 type buildOpts struct {
-	reader *readerPlan // immutable external source, nil for LPG plans
+	reader *readerSource // immutable external source, nil for LPG plans
 	// streamed marks the build of a streamed read ([Engine.RunStreamed]).
 	streamed bool
 	// memStmt is the statement's memory account (rmp #3378), nil when the
@@ -12493,12 +12493,16 @@ func buildOperatorRec(
 		// without a preceding MATCH).
 		return exec.NewSingleRowOperator(), nil
 	}
-	if bopts != nil && bopts.reader != nil {
-		switch p := plan.(type) {
-		case *ir.Projection:
-			return bopts.reader.project(bopts.queryCtx, p, schema)
-		case *ir.Sort, *ir.Top, *ir.Skip, *ir.Limit, *ir.Distinct:
-			// These operators work on projected rows independently of storage.
+	var source *readerSource
+	if bopts != nil {
+		source = bopts.reader
+	}
+	if source != nil {
+		// Unsupported operators must fail before any scan, including plans
+		// whose execution would otherwise require an LPG index or snapshot.
+		switch plan.(type) {
+		case *ir.AllNodesScan, *ir.NodeByLabelScan, *ir.Expand, *ir.Selection, *ir.Projection,
+			*ir.EagerAggregation, *ir.Sort, *ir.Top, *ir.Skip, *ir.Limit, *ir.Distinct:
 		default:
 			return nil, unsupportedRead(plan)
 		}
@@ -12507,6 +12511,9 @@ func buildOperatorRec(
 
 	case *ir.AllNodesScan:
 		schema[p.NodeVar] = schemaWidth(schema)
+		if source != nil {
+			return source.scan(""), nil
+		}
 		// A full-node scan always lowers to the serial AllNodesScan. The
 		// morsel-parallel full-scan funnel (exec.ParallelScan) is deliberately not
 		// wired here: it funnels every row through a single channel and runs the
@@ -12518,6 +12525,9 @@ func buildOperatorRec(
 
 	case *ir.NodeByLabelScan:
 		schema[p.NodeVar] = schemaWidth(schema)
+		if source != nil {
+			return source.scan(p.Label), nil
+		}
 		// Adapt lpgLabelResolver to exec.labelResolver; both have the same
 		// method signature so a direct wrapper suffices.
 		src := &execLabelAdapter{labelSrc: labelSrc}
@@ -12527,6 +12537,9 @@ func buildOperatorRec(
 		return buildIndexSeekOperator(p, params, schema, idxMgr, labelSrc)
 
 	case *ir.Selection:
+		if source != nil && p.PredicateExpr == nil {
+			return nil, unsupportedRead(p)
+		}
 		// A USING JOIN ON hint's join (rmp #2165): this Selection over a plain
 		// Apply was built by prepareHints to be joined on node identity.
 		if op, ok, err := tryBuildNodeHashJoin(p, walker, labelSrc, reg, params, schema, idxMgr, procReg, argByTag, bopts); err != nil {
@@ -12717,7 +12730,7 @@ func buildOperatorRec(
 			if lw, ok := walker.(*lpgNodeWalker); ok {
 				selG = lw.g
 			}
-			if selG != nil {
+			if selG != nil || source != nil {
 				return exec.NewFilter(child, newRowPredicate(p.PredicateExpr, schema, selG, params, reg, bopts)), nil
 			}
 		}
@@ -12802,6 +12815,9 @@ func buildOperatorRec(
 			return nil, err
 		}
 
+		if source != nil {
+			return source.expand(p, child, schema)
+		}
 		// Record the column index of the source var BEFORE we add new columns so
 		// that inputCol correctly points at the source node in the child row.
 		fromCol := 0
@@ -13395,6 +13411,10 @@ func buildOperatorRec(
 		// [exec.CountRows] for both measurements.
 		if op, ok := tryBuildCountRows(p, child, schema, bopts); ok {
 			return op, nil
+		}
+		if source != nil {
+			// Only count(*) and proven non-null counts reduce to CountRows.
+			return nil, unsupportedRead(p)
 		}
 		var aggG *lpg.ReadView[string, float64]
 		if lw, ok := walker.(*lpgNodeWalker); ok {
@@ -18991,6 +19011,12 @@ func populateRowCtx(slots []expr.Value, row exec.Row, bp *rowBindPlan, arena *po
 		if colIdx >= len(row) || row[colIdx] == nil {
 			continue
 		}
+		if bopts != nil && bopts.reader != nil {
+			if !gated || b.kind&bindScalarUsed != 0 {
+				slots[i] = bopts.reader.bind(row[colIdx], b.use, arena)
+			}
+			continue
+		}
 		if k := b.kind; k&bindEntityKinds != 0 {
 			// Demand gate (rmp #3335): on a gated plan a variable the expression
 			// never names needs no value at all, whatever its kind. Every branch
@@ -20481,6 +20507,8 @@ func buildIRProjection(
 								}
 								return expr.Null, nil
 							}
+						} else if bopts != nil && bopts.reader != nil {
+							evalFn = func(row exec.Row) (expr.Value, error) { return bopts.reader.bind(row[idx], nil, nil), nil }
 						} else if bopts != nil && bopts.lazyEntities && capturedG != nil {
 							// A lazy node cell (rmp #1825): the identity now, the
 							// labels and properties when the row is read.
