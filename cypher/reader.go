@@ -56,8 +56,10 @@ var ErrUnsupportedReadPlan = errors.New("cypher: unsupported external graph read
 // ReadOnlyEngine executes Cypher directly over a caller-owned snapshot.
 // It holds no storage, transaction state or copy of the graph.
 type ReadOnlyEngine struct {
-	source      GraphReader
-	rows, bytes int64
+	source       GraphReader
+	rows, bytes  int64
+	collectItems int
+	globalMem    *globalMemBudget
 }
 
 // NewReadOnlyEngine uses the same result limits as NewEngine.
@@ -73,8 +75,19 @@ func (e ReadOnlyEngine) WithResultLimits(rows, bytes int64) *ReadOnlyEngine {
 	return &e
 }
 
-// Run supports labelled scans, fixed-length patterns, predicates, projections,
-// row counts, DISTINCT, ORDER BY, SKIP and LIMIT. Close the result after checking Result.Err.
+// WithBufferLimits returns a new engine with the native per-group collection
+// limit and a shared byte ceiling across concurrent open results. Zero selects
+// the corresponding native default. Close each result to release its charge.
+func (e ReadOnlyEngine) WithBufferLimits(collectItems int, globalBytes int64) *ReadOnlyEngine {
+	e.collectItems = collectItems
+	e.globalMem = nil
+	if limit := resolveGlobalMaxResultBytes(globalBytes); limit > 0 {
+		e.globalMem = &globalMemBudget{limit: limit}
+	}
+	return &e
+}
+
+// Run builds a read-only plan against this snapshot. Close the result after checking Result.Err.
 func (e *ReadOnlyEngine) Run(ctx context.Context, query string, params map[string]expr.Value) (*Result, error) {
 	if e.source == nil {
 		return nil, errors.New("cypher: missing graph reader")
@@ -116,13 +129,14 @@ func (e *ReadOnlyEngine) Run(ctx context.Context, query string, params map[strin
 	}
 	b := &readerSource{GraphReader: e.source}
 	reg := newNowAwareRegistry(&graphAwareRegistry{delegate: funcs.DefaultRegistry, node: b.node}, time.Now())
-	opts := &buildOpts{reader: b, queryCtx: ctx, maxResultRows: e.rows, maxResultBytes: e.bytes}
+	opts := &buildOpts{reader: b, queryCtx: ctx, maxCollectItems: e.collectItems, maxResultRows: e.rows, maxResultBytes: e.bytes}
 
 	op, cols, err := buildPlanEngine(plan, nil, nil, reg, params, nil, nil, opts)
 	if err != nil {
 		return nil, err
 	}
 	result := newResultWithLimit(exec.Run(ctx, op, cols), cols, nil, nil, nil, e.rows, e.bytes)
+	result.globalMem = e.globalMem
 	result.materialize()
 	// A single oversized projected row now trips the shared operator guard
 	// before the result drain. Preserve both error identities for callers.
@@ -143,11 +157,31 @@ func checkReaderQuery(q ast.Query) error {
 				return fmt.Errorf("%w: expected one MATCH path without hints", ErrUnsupportedReadPlan)
 			}
 			path = v.Pattern.Paths[0]
+		case *ast.OptionalMatch:
+			if len(v.Pattern.Paths) != 1 || len(v.Hints) > 0 {
+				return fmt.Errorf("%w: OPTIONAL MATCH pattern", ErrUnsupportedReadPlan)
+			}
+			path = v.Pattern.Paths[0]
 		case *ast.PathPattern:
-			if v != path || v.Variable != nil || v.Shortest != ast.ShortestNone {
+			if v != path || v.Shortest != ast.ShortestNone {
 				return fmt.Errorf("%w: path expression", ErrUnsupportedReadPlan)
 			}
-		case *ast.With, *ast.OptionalMatch, *ast.ExistsSubquery, *ast.CountSubquery, *ast.CollectSubquery, *ast.PatternComprehension, *ast.Call, *ast.CallSubquery:
+			steps, variable := 0, false
+			for step := v.Head; step != nil; step = step.Next {
+				if rel := step.Relationship; rel != nil {
+					steps++
+					if rel.Range != nil {
+						if rel.Range.Max == nil {
+							return fmt.Errorf("%w: unbounded path", ErrUnsupportedReadPlan)
+						}
+						variable = true
+					}
+				}
+			}
+			if variable && steps != 1 {
+				return fmt.Errorf("%w: mixed path", ErrUnsupportedReadPlan)
+			}
+		case *ast.ExistsSubquery, *ast.CountSubquery, *ast.CollectSubquery, *ast.PatternComprehension, *ast.Call, *ast.CallSubquery:
 			return fmt.Errorf("%w: %T", ErrUnsupportedReadPlan, n)
 		}
 	}
@@ -196,48 +230,41 @@ func (b *readerSource) expand(p *ir.Expand, child exec.Operator, schema map[stri
 	base := schemaWidth(schema)
 	schema[p.RelVar] = base
 	schema[p.ToVar] = base + 1
-	return &readerRows{child: child, rows: func(ctx context.Context, yield func(exec.Row, error) bool) {
-		var row exec.Row
-		for {
-			ok, err := child.Next(&row)
-			if err != nil {
+	return flatMapReader(child, func(ctx context.Context, row exec.Row, yield func(exec.Row, error) bool) bool {
+		if expr.IsNull(row[from]) {
+			return true
+		}
+		source, ok := row[from].(expr.NodeValue)
+		if !ok {
+			yield(nil, unsupportedRead(p))
+			return false
+		}
+		id := source.ID
+		for r := range b.incident(id, p.Direction) {
+			if err := ctx.Err(); err != nil {
 				yield(nil, err)
-				return
+				return false
 			}
-			if !ok {
-				return
+			if len(p.RelTypes) > 0 && !slices.Contains(p.RelTypes, r.Type) {
+				continue
 			}
-			source, ok := row[from].(expr.NodeValue)
-			if !ok {
-				yield(nil, unsupportedRead(p))
-				return
+			if slices.ContainsFunc(siblings, func(i int) bool {
+				prior, bound := row[i].(expr.RelationshipValue)
+				return bound && prior.ID == r.ID
+			}) {
+				continue
 			}
-			id := source.ID
-			for r := range b.incident(id, p.Direction) {
-				if err := ctx.Err(); err != nil {
-					yield(nil, err)
-					return
-				}
-				if len(p.RelTypes) > 0 && !slices.Contains(p.RelTypes, r.Type) {
-					continue
-				}
-				if slices.ContainsFunc(siblings, func(i int) bool {
-					prior, bound := row[i].(expr.RelationshipValue)
-					return bound && prior.ID == r.ID
-				}) {
-					continue
-				}
-				dst := r.EndID
-				if id == r.EndID {
-					dst = r.StartID
-				}
-				rel := expr.RelationshipValue{ID: r.ID, Type: r.Type, StartID: r.StartID, EndID: r.EndID}
-				if !yield(append(row[:len(row):len(row)], rel, expr.NodeValue{ID: dst}), nil) {
-					return
-				}
+			dst := r.EndID
+			if id == r.EndID {
+				dst = r.StartID
+			}
+			rel := expr.RelationshipValue{ID: r.ID, Type: r.Type, StartID: r.StartID, EndID: r.EndID}
+			if !yield(append(row[:len(row):len(row)], rel, expr.NodeValue{ID: dst}), nil) {
+				return false
 			}
 		}
-	}}, nil
+		return true
+	}), nil
 }
 
 func (b *readerSource) incident(id uint64, dir ir.Direction) iter.Seq[Relationship] {

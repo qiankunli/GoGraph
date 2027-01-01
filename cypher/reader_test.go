@@ -12,6 +12,7 @@ import (
 	"github.com/qiankunli/GoGraph/cypher"
 	"github.com/qiankunli/GoGraph/cypher/exec"
 	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/funcs"
 	"github.com/qiankunli/GoGraph/graph/adjlist"
 	"github.com/qiankunli/GoGraph/graph/lpg"
 )
@@ -184,14 +185,11 @@ func TestReadOnlyGraphRejectsBeforeScan(t *testing.T) {
 	}{
 		{"CREATE (n)", cypher.ErrWriteInReadOnlyTx},
 		{"MATCH (n) DELETE n", cypher.ErrWriteInReadOnlyTx},
-		{"MATCH (a)-[:calls*1..3]->(b) RETURN b", cypher.ErrUnsupportedReadPlan},
+		{"MATCH (a)-[:calls*1..]->(b) RETURN b", cypher.ErrUnsupportedReadPlan},
 		{"MATCH (n) WHERE EXISTS { MATCH (n)-->(m) } RETURN n", cypher.ErrUnsupportedReadPlan},
 		{"MATCH (n) WHERE (n)-->() RETURN n", cypher.ErrUnsupportedReadPlan},
-		{"OPTIONAL MATCH (n) RETURN n", cypher.ErrUnsupportedReadPlan},
+		{"MATCH p=(a)-[:calls*1..2]->(b)-->(c) RETURN p", cypher.ErrUnsupportedReadPlan},
 		{"PROFILE MATCH (n) RETURN n", cypher.ErrUnsupportedReadPlan},
-		{"MATCH (n) RETURN count(DISTINCT n)", cypher.ErrUnsupportedReadPlan},
-		{"MATCH (n) RETURN sum(n.x)", cypher.ErrUnsupportedReadPlan},
-		{"MATCH (n) WITH n RETURN n", cypher.ErrUnsupportedReadPlan},
 	} {
 		_, err := cypher.NewReadOnlyEngine(g).Run(t.Context(), tc.query, nil)
 		if !errors.Is(err, tc.err) || g.visits != 0 {
@@ -258,6 +256,16 @@ func TestReadOnlyGraphLPGParity(t *testing.T) {
 	for _, q := range []string{
 		"MATCH (n:Function) RETURN n.name AS name ORDER BY name",
 		"MATCH (n:Function) RETURN count(n) AS total",
+		"MATCH (n:Function) RETURN count(DISTINCT n) AS total",
+		"MATCH (n)-[r:calls]->(m) RETURN sum(r.line) AS total",
+		"MATCH (n)-[r:calls]->(m) WITH n.name AS src, count(*) AS total WHERE total > 1 RETURN src, total",
+		"MATCH (n:Function) OPTIONAL MATCH (n)-[r:in_file]->(f) RETURN n.name AS src, f.name AS file ORDER BY src",
+		"OPTIONAL MATCH (n:Missing) RETURN n",
+		"MATCH (n:Function) WITH n WHERE n.name='main' RETURN n.name AS name",
+		"MATCH (n)-[r:calls]->(m) RETURN n.name AS name, count(DISTINCT m) AS targets ORDER BY name",
+		"MATCH (n)-[r:calls]->(m) RETURN size(collect(r.line)) AS count",
+		"MATCH p=(a)-[:calls*1..2]->(b) RETURN b.name AS dst, length(p) AS hops ORDER BY hops",
+		"MATCH p=(a)<-[r:calls]-(b) RETURN length(p) AS hops, r.line AS site ORDER BY site",
 		"MATCH (a)-[r:calls]->(b) RETURN a.name AS a, r.line AS r, b.name AS b ORDER BY r",
 		"MATCH (n:Function) WHERE n.name = 'absent' RETURN count(*) AS total",
 		"MATCH (n)-[r:calls]->(m) WHERE r.line > 20 RETURN count(*) AS total",
@@ -288,5 +296,105 @@ func TestReadOnlyGraphCountRows(t *testing.T) {
 	rows := readRows(t, source, "MATCH ()-[r:calls]->() WHERE r.line > 20 RETURN count(*) AS total")
 	if len(rows) != 1 || rows[0]["total"] != expr.IntegerValue(2) || source.whole != 0 {
 		t.Fatalf("count %v, whole property reads %d", rows, source.whole)
+	}
+}
+
+// +case=Traversal can revisit a node using another edge, but cannot reuse an edge.
+func TestReadOnlyGraphTrails(t *testing.T) {
+	rows := readRows(t, &functionGraph{}, "MATCH p=(a:Function {name:'main'})-[:calls*1..3]-(a) RETURN p")
+	if len(rows) != 4 {
+		t.Fatalf("round trips: %v", rows)
+	}
+	for _, row := range rows {
+		p := row["p"].(expr.PathValue)
+		if p.Nodes[0].ID != 0 || p.Nodes[len(p.Nodes)-1].ID != 0 {
+			t.Fatal(p)
+		}
+		seen := map[uint64]bool{}
+		for _, edge := range p.Relationships {
+			if seen[edge.ID] || edge.Properties["line"] != expr.IntegerValue(edge.ID) {
+				t.Fatal(p)
+			}
+			seen[edge.ID] = true
+		}
+	}
+	rows = readRows(t, &functionGraph{}, "MATCH p=(a:Function {name:'Run'})-[:calls*0..3]->(a) RETURN length(p) AS hops ORDER BY hops")
+	if len(rows) != 2 || rows[0]["hops"] != expr.IntegerValue(0) || rows[1]["hops"] != expr.IntegerValue(1) {
+		t.Fatal(rows)
+	}
+}
+
+// +case=An optional predicate filters the inner rows without discarding the anchor.
+func TestReadOnlyGraphOptional(t *testing.T) {
+	rows := readRows(t, &functionGraph{}, "MATCH (n:Function) OPTIONAL MATCH (n)-[r:calls]->(m) WHERE r.line > 30 RETURN n.name AS name, r.line AS line ORDER BY name")
+	if len(rows) != 3 || rows[0]["line"] != expr.IntegerValue(35) || rows[1]["line"] != expr.Null || rows[2]["line"] != expr.Null {
+		t.Fatal(rows)
+	}
+}
+
+type cancelTrail struct {
+	*functionGraph
+	stop   context.CancelFunc
+	closed bool
+}
+
+func (g *cancelTrail) Outgoing(id uint64) iter.Seq[cypher.Relationship] {
+	return func(yield func(cypher.Relationship) bool) {
+		defer func() { g.closed = true }()
+		for edge := range g.functionGraph.Outgoing(id) {
+			g.stop()
+			if !yield(edge) {
+				return
+			}
+		}
+	}
+}
+
+func TestReadOnlyGraphPathCancellation(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	defer cancel()
+	g := &cancelTrail{functionGraph: &functionGraph{}, stop: cancel}
+	r, err := cypher.NewReadOnlyEngine(g).Run(ctx, "MATCH p=(a)-[:calls*1..2]->(b) RETURN p", nil)
+	if err == nil {
+		err = r.Err()
+		_ = r.Close()
+	}
+	if !errors.Is(err, context.Canceled) || !g.closed || g.functionGraph.closed != 1 {
+		t.Fatalf("got %v, closed %v/%d", err, g.closed, g.functionGraph.closed)
+	}
+}
+
+// +case=Both aggregate inputs and concurrent open results respect their budgets.
+func TestReadOnlyGraphBufferLimits(t *testing.T) {
+	engine := cypher.NewReadOnlyEngine(&functionGraph{}).WithBufferLimits(2, 6000)
+	run := func(q string) *cypher.Result {
+		t.Helper()
+		r, err := engine.Run(t.Context(), q, map[string]expr.Value{"blob": expr.StringValue(string(make([]byte, 4096)))})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = r.Close() })
+		return r
+	}
+	if err := run("MATCH (n) RETURN collect(n.name) AS names").Err(); !errors.Is(err, funcs.ErrCollectItemsExceeded) {
+		t.Fatal(err)
+	}
+	const q = "MATCH (n) RETURN $blob AS blob LIMIT 1"
+	first := run(q)
+	if err := first.Err(); err != nil {
+		t.Fatal(err)
+	}
+	second := run(q)
+	if err := second.Err(); !errors.Is(err, cypher.ErrGlobalMemoryExceeded) {
+		t.Fatal(err)
+	}
+	if err := second.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := first.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := run(q).Err(); err != nil {
+		t.Fatal(err)
 	}
 }
