@@ -176,3 +176,21 @@ algorithm:
   the full paper are deferred.
 - Bridge / articulation detection in Hopcroft-Tarjan is
   surfaced through the [`BCCResult`](../search/bcc.go) struct.
+
+## Traversing a reader
+
+Use `search.BFSFrom`, `search.DFSFrom`, or `search.ReversePostorderFrom` with
+a `graph.ForwardReader` and a known root. Keys can be strings, sparse IDs or
+other comparable values. The walk starts at the supplied key even if it has
+no outgoing edges. It never scans the node set to establish membership.
+
+```go
+order, err := search.ReversePostorderFrom(ctx, view, entry)
+```
+
+The algorithms follow outgoing iteration order and use a visited set keyed
+by reached nodes. Returning false from a BFS or DFS visitor stops the walk.
+Cancellation discards partial reverse postorder. Work is linear in the
+reachable nodes and edges. The iterative DFS stack can retain pending edges.
+For an existing CSR, the original BFS, DFS and ReversePostorder functions
+use the compact row arrays and dense visited bitsets directly.
