@@ -19,7 +19,6 @@ func (e readerEdge) Target() string { return e.to }
 
 type callReader map[string][]string
 
-func (g callReader) Nodes() iter.Seq[string] { panic("rooted traversal must not enumerate all nodes") }
 func (g callReader) Outgoing(src string) iter.Seq[readerEdge] {
 	return func(yield func(readerEdge) bool) {
 		for _, to := range g[src] {
@@ -88,7 +87,7 @@ func TestReaderParity(t *testing.T) {
 
 func TestReaderStop(t *testing.T) {
 	g := callReader{"a": {"b"}}
-	type walker func(context.Context, graph.ForwardReader[string, readerEdge], string, func(string, int) bool) error
+	type walker func(context.Context, graph.Successors[string, readerEdge], string, func(string, int) bool) error
 	for _, walk := range []walker{search.BFSFrom[string, readerEdge], search.DFSFrom[string, readerEdge]} {
 		visits := 0
 		err := walk(t.Context(), g, "a", func(string, int) bool { visits++; return false })

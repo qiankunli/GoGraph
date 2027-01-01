@@ -180,7 +180,7 @@ algorithm:
 ## Traversing a reader
 
 Use `search.BFSFrom`, `search.DFSFrom`, or `search.ReversePostorderFrom` with
-a `graph.ForwardReader` and a known root. Keys can be strings, sparse IDs or
+a `graph.Successors` and a known root. Keys can be strings, sparse IDs or
 other comparable values. The walk starts at the supplied key even if it has
 no outgoing edges. It never scans the node set to establish membership.
 

@@ -11,7 +11,7 @@ import (
 // supplies a known root. No node scan or dense ID space is required. Returning
 // false stops before opening the current vertex's outgoing iterator.
 // +link=component://docs/algorithms.md#traversing-a-reader
-func BFSFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.ForwardReader[N, E], src N, visit func(N, int) bool) error {
+func BFSFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.Successors[N, E], src N, visit func(N, int) bool) error {
 	seen := map[N]bool{src: true}
 	current := []N{src}
 	var next []N
@@ -41,14 +41,14 @@ func BFSFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.Forward
 
 // DFSFrom visits a known root and its descendants in depth-first preorder,
 // following the reader's outgoing order. Returning false ends the walk.
-func DFSFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.ForwardReader[N, E], src N, visit func(N, int) bool) error {
+func DFSFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.Successors[N, E], src N, visit func(N, int) bool) error {
 	return walkDepthFirst(ctx, g, src, visit, nil)
 }
 
 // ReversePostorderFrom returns the reachable vertices in decreasing DFS
 // finish time, starting with the supplied root. Cancellation discards the
 // partial order.
-func ReversePostorderFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.ForwardReader[N, E], src N) ([]N, error) {
+func ReversePostorderFrom[N comparable, E graph.Edge[N]](ctx context.Context, g graph.Successors[N, E], src N) ([]N, error) {
 	var order []N
 	err := walkDepthFirst(ctx, g, src, nil, func(node N) { order = append(order, node) })
 	if err != nil {
@@ -58,7 +58,7 @@ func ReversePostorderFrom[N comparable, E graph.Edge[N]](ctx context.Context, g 
 	return order, nil
 }
 
-func walkDepthFirst[N comparable, E graph.Edge[N]](ctx context.Context, g graph.ForwardReader[N, E], src N, visit func(N, int) bool, finish func(N)) error {
+func walkDepthFirst[N comparable, E graph.Edge[N]](ctx context.Context, g graph.Successors[N, E], src N, visit func(N, int) bool, finish func(N)) error {
 	type step struct {
 		node  N
 		depth int

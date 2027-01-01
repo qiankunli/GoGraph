@@ -70,7 +70,8 @@ and optional matches return `cypher.ErrUnsupportedReadPlan`. Use
 
 ## Reading topology without Cypher
 
-Use `graph.ForwardReader[N, E]` for node and outgoing edge iteration.
+Rooted walks need only `graph.Successors[N, E]` and its `Outgoing` method.
+`graph.ForwardReader[N, E]` adds node enumeration, including isolates.
 `graph.Reader[N, E]` adds incoming edges. Edges expose their stored source
 and target while keeping the caller's own identity and payload.
 `cypher.GraphReader` embeds this contract and adds property access.
@@ -81,3 +82,17 @@ The index borrows a fixed source. Keep an LPG snapshot pinned until all
 iteration finishes and discard the index with that snapshot. CSR enumerates
 all row IDs, including empty rows. Choose the LPG view when sparse mapper
 holes must be distinguished from isolated nodes.
+
+## Composing views
+
+`graph.Filter(reader, keep)` tests each edge in either direction and retains
+all nodes. Use a stable predicate for the lifetime of the view.
+`graph.Reverse(reader)` swaps endpoints. `graph.Undirect(reader)` visits the
+original edges first, then the reversed non-loops. Each reciprocal or parallel
+edge keeps its identity. Both direction views expose the stored edge through
+`OrientedEdge.Original` and the direction through `Reversed`.
+
+Views read rows lazily and stop when the caller stops. The underlying
+reader may still build an index on its first incoming lookup. For a fixed
+fixture with comparable edges, `graphtest.CheckReader` checks node membership,
+edge multiplicity, orientation and early termination in both directions.
