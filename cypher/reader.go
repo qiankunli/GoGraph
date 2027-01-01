@@ -15,6 +15,7 @@ import (
 	"github.com/FlavioCFOliveira/GoGraph/cypher/ir"
 	"github.com/FlavioCFOliveira/GoGraph/cypher/parser"
 	"github.com/FlavioCFOliveira/GoGraph/cypher/sema"
+	"github.com/FlavioCFOliveira/GoGraph/graph"
 )
 
 // Relationship identifies one stored edge. ID is unique across the snapshot,
@@ -23,6 +24,12 @@ type Relationship struct {
 	ID, StartID, EndID uint64
 	Type               string
 }
+
+// Source returns the stored start node.
+func (r Relationship) Source() uint64 { return r.StartID }
+
+// Target returns the stored end node.
+func (r Relationship) Target() uint64 { return r.EndID }
 
 // GraphReader supplies an immutable property graph. Enumerate each node
 // (including isolates) once and each incident relationship once per direction.
@@ -34,9 +41,7 @@ type Relationship struct {
 // +spec=The caller owns the snapshot. External reads never import its topology or properties into LPG.
 // +link=component://docs/read-only-graph.md
 type GraphReader interface {
-	Nodes() iter.Seq[uint64]
-	Outgoing(id uint64) iter.Seq[Relationship]
-	Incoming(id uint64) iter.Seq[Relationship]
+	graph.Reader[uint64, Relationship]
 	NodeLabels(id uint64) []string
 	NodeProperty(id uint64, key string) (expr.Value, bool)
 	RelationshipProperty(id uint64, key string) (expr.Value, bool)
