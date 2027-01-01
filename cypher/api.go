@@ -278,6 +278,7 @@ type vleRelInfo struct {
 }
 
 type buildOpts struct {
+	reader *readerPlan // immutable external source, nil for LPG plans
 	// streamed marks the build of a streamed read ([Engine.RunStreamed]).
 	streamed bool
 	// memStmt is the statement's memory account (rmp #3378), nil when the
@@ -2695,26 +2696,24 @@ func (e *Engine) ListIndexes() []string {
 // downstream property access works.
 type graphAwareRegistry struct {
 	delegate expr.FunctionRegistry
-	// g is a view with NO snapshot, because this registry is built once per
-	// ENGINE and outlives every query: there is no one instant it could be
-	// bound to. So startNode()/endNode() hydrate against the current value,
-	// which is exactly what they did before MVCC. Binding them to the calling
-	// query's snapshot would need a per-query registry; it is recorded on
-	// rmp #2290 rather than left implicit here.
-	g *lpg.ReadView[string, float64]
+	node     func(uint64) expr.NodeValue
 }
 
 // newGraphAwareRegistry wraps delegate with graph-aware startnode and
 // endnode implementations. Other function lookups pass through unchanged.
 func newGraphAwareRegistry(delegate expr.FunctionRegistry, g *lpg.ReadView[string, float64]) expr.FunctionRegistry {
-	return &graphAwareRegistry{delegate: delegate, g: g}
+	// The LPG engine registry outlives each query. Its view still reads the
+	// current value rather than a statement snapshot (rmp #2290).
+	return &graphAwareRegistry{delegate: delegate, node: func(id uint64) expr.NodeValue {
+		return buildNodeValueFromID(graph.NodeID(id), g)
+	}}
 }
 
 // Resolve implements [expr.FunctionRegistry].
 func (r *graphAwareRegistry) Resolve(name string) (expr.BuiltinFn, bool) {
 	switch name {
 	case "startnode":
-		fn := r.g
+		fn := r.node
 		return func(args []expr.Value) (expr.Value, error) {
 			if len(args) != 1 {
 				return nil, fmt.Errorf("funcs: startNode() takes exactly 1 argument(s), got %d", len(args))
@@ -2726,10 +2725,10 @@ func (r *graphAwareRegistry) Resolve(name string) (expr.BuiltinFn, bool) {
 			if !ok {
 				return nil, fmt.Errorf("funcs: startNode() argument 0: got %s, want Relationship", args[0].Kind())
 			}
-			return buildNodeValueFromID(graph.NodeID(rv.StartID), fn), nil
+			return fn(rv.StartID), nil
 		}, true
 	case "endnode":
-		fn := r.g
+		fn := r.node
 		return func(args []expr.Value) (expr.Value, error) {
 			if len(args) != 1 {
 				return nil, fmt.Errorf("funcs: endNode() takes exactly 1 argument(s), got %d", len(args))
@@ -2741,7 +2740,7 @@ func (r *graphAwareRegistry) Resolve(name string) (expr.BuiltinFn, bool) {
 			if !ok {
 				return nil, fmt.Errorf("funcs: endNode() argument 0: got %s, want Relationship", args[0].Kind())
 			}
-			return buildNodeValueFromID(graph.NodeID(rv.EndID), fn), nil
+			return fn(rv.EndID), nil
 		}, true
 	}
 	return r.delegate.Resolve(name)
@@ -12493,6 +12492,16 @@ func buildOperatorRec(
 		// A nil read plan drives a single-row empty operator (e.g. bare RETURN
 		// without a preceding MATCH).
 		return exec.NewSingleRowOperator(), nil
+	}
+	if bopts != nil && bopts.reader != nil {
+		switch p := plan.(type) {
+		case *ir.Projection:
+			return bopts.reader.project(bopts.queryCtx, p, schema)
+		case *ir.Sort, *ir.Top, *ir.Skip, *ir.Limit, *ir.Distinct:
+			// These operators work on projected rows independently of storage.
+		default:
+			return nil, unsupportedRead(plan)
+		}
 	}
 	switch p := plan.(type) {
 

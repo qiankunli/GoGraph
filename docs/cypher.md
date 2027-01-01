@@ -84,6 +84,9 @@ Bellman-Ford, and the rest), which would then see every edge as weight 0. See
 
 ## Reading data
 
+For immutable graphs owned by your application, see
+[Query a caller-owned graph](read-only-graph.md) for the supported read-only subset.
+
 ### MATCH
 
 Finds nodes (and, with an expand pattern, relationships) that satisfy a pattern.
