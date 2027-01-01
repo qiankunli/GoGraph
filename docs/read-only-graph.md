@@ -1,0 +1,58 @@
+# Query a caller-owned graph
+
+Use [cypher.GraphReader](../cypher/reader.go) when your application already owns
+an immutable property graph. The application supplies node IDs, adjacency,
+labels, and properties. The engine reads those values directly during execution.
+It never imports the snapshot into LPG.
+
+```go
+func callees(ctx context.Context, snapshot cypher.GraphReader, name string) ([]string, error) {
+    engine := cypher.NewReadOnlyEngine(snapshot).WithResultLimits(1000, 1<<20)
+    result, err := engine.Run(ctx,
+        "MATCH (a:Function {name:$entry})-[:calls]->(b) RETURN b.name AS name",
+        map[string]expr.Value{"entry": expr.StringValue(name)})
+    if err != nil {
+        return nil, err
+    }
+    defer result.Close()
+    var names []string
+    for result.Next() {
+        if v, ok := result.Record()["name"].(expr.StringValue); ok {
+            names = append(names, string(v))
+        }
+    }
+    if err := result.Err(); err != nil {
+        return nil, err
+    }
+    return names, nil
+}
+```
+
+## Implementing the reader
+
+- Enumerate every node once, including isolated nodes. IDs can be sparse.
+  Each relationship has its own snapshot-wide ID, even when endpoints match.
+- Yield the stored start and end IDs in both directions. A self-loop appears
+  once in each iterator. Stop as soon as the iterator consumer returns false.
+- Return detached values. A missing key yields `(nil, false)`. Full property
+  maps must agree with the individual lookups. The engine can read a single
+  key for `b.name`. Returning `b` needs its labels and complete property map.
+- Keep the snapshot stable throughout the query. Concurrent queries require
+  a reader that supports concurrent reads. The caller owns snapshot lifetime.
+
+The [test reader](../cypher/reader_test.go) implements the interface and
+compares query results with an LPG graph containing the same relationships.
+
+## Query boundary
+
+The external reader supports a single fixed-length MATCH path, including
+multiple hops, node labels, relationship types, WHERE, scalar expressions,
+parameters, entity projections, DISTINCT, ORDER BY, SKIP and LIMIT. A scan
+starts with `Nodes()`, so a selective predicate can still visit every node.
+Sorting can require extra projected entities. The engine buffers result rows
+under the same per-result row and byte limits as the native engine.
+
+Writes and schema updates return `cypher.ErrWriteInReadOnlyTx`. Unsupported
+plans such as variable-length expansion, aggregation, subqueries, procedures,
+and optional matches return `cypher.ErrUnsupportedReadPlan`. Use
+[the LPG engine](cypher.md) for the full query language and transactional storage.
