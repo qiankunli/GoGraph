@@ -194,3 +194,30 @@ Cancellation discards partial reverse postorder. Work is linear in the
 reachable nodes and edges. The iterative DFS stack can retain pending edges.
 For an existing CSR, the original BFS, DFS and ReversePostorder functions
 use the compact row arrays and dense visited bitsets directly.
+
+## Ordering a reader
+
+Use a fixed `graph.ForwardReader` for whole-graph analysis. The node set
+includes isolates and every endpoint. CSR readers enumerate every row,
+including empty rows. Use an exact node enumeration for sparse keys.
+
+- `search.TarjanSCCFrom(ctx, g)` returns strongly connected components
+  sink-first. For a caller-to-callee edge, this puts the callee first
+  when the endpoints belong to different components.
+- `search.TopologicalComponents(ctx, g, compare)` puts sources first and
+  keeps each cycle together. `Component.Cyclic` distinguishes a singleton
+  with a self-loop from an ordinary singleton.
+- `search.TopologicalSortFrom(ctx, g, compare)` returns a flat order for a
+  DAG and returns no order and `search.ErrCycle` on any cycle.
+
+A total comparator such as `cmp.Compare[string]` makes traversal independent
+of node and row iteration order. Larger keys are visited first, component
+completion order is reversed and members are sorted in ascending order.
+This DFS order can differ from a priority queue of ready nodes. With a nil
+comparator the reader supplies iteration order.
+
+The iterative Tarjan walk takes O(V + E) time with a nil comparator.
+Sorting adds O(V log V) for nodes and component members plus O(d log d)
+per row of degree d. The walk retains O(V) state plus pending destinations
+on the active DFS path, at most O(E). It reads each row once without an
+incoming index. Cancellation discards partial results.
