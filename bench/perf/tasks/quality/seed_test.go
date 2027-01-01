@@ -6,11 +6,11 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/graphcore/csrfix"
-	"github.com/FlavioCFOliveira/GoGraph/internal/shapegen"
-	"github.com/FlavioCFOliveira/GoGraph/search/community"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/graphcore/csrfix"
+	"github.com/qiankunli/GoGraph/internal/shapegen"
+	"github.com/qiankunli/GoGraph/search/community"
 )
 
 // captureSink keeps every emitted record.

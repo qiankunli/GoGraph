@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // exponent matches a number written in exponent notation (1.2e+07, 3e-10).

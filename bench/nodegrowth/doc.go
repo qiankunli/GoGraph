@@ -1,6 +1,6 @@
 // Package nodegrowth is the committed instrument for the resident-memory peak
 // of a monotonic node load into an in-memory
-// [github.com/FlavioCFOliveira/GoGraph/graph/lpg.Graph] (rmp #2407).
+// [github.com/qiankunli/GoGraph/graph/lpg.Graph] (rmp #2407).
 //
 // # What it measures
 //

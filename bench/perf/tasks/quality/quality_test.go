@@ -14,9 +14,9 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/perftest"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/report"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/quality"
+	"github.com/qiankunli/GoGraph/bench/perf/perftest"
+	"github.com/qiankunli/GoGraph/bench/perf/report"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/quality"
 )
 
 func TestMain(m *testing.M) { goleak.VerifyTestMain(m) }

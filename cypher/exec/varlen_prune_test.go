@@ -19,7 +19,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/expr"
 )
 
 // pruneEndpointKeys runs a VarLengthExpand from one source row and returns the

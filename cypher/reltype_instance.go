@@ -1,9 +1,9 @@
 package cypher
 
 import (
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/internal/reltypeseam"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/internal/reltypeseam"
 )
 
 // reltype_instance.go — the type of ONE relationship instance (rmp #3356).

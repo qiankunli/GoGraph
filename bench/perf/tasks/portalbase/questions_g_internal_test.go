@@ -6,8 +6,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/cypher/expr"
 )
 
 // TestSectionGRestored: each round of Q097–Q099 leaves the write namespace

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
 )
 
 // Oracle tasks with known costs: the regression tests of the measurement

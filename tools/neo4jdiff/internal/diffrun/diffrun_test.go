@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/tools/neo4jdiff/internal/target"
+	"github.com/qiankunli/GoGraph/tools/neo4jdiff/internal/target"
 )
 
 func TestCompare(t *testing.T) {

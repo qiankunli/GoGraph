@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/contention"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/contention"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // typePrefix starts every non-empty exposition: the registry writes a family's

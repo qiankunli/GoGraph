@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/goleak"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/perftest"
+	"github.com/qiankunli/GoGraph/bench/perf/perftest"
 )
 
 // TestMain fails the package when any goroutine outlives the tests: the

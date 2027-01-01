@@ -8,8 +8,8 @@ import (
 	"io"
 	"strconv"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // maxStreamLine bounds one line of records.jsonl: a record carries every

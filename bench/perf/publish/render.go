@@ -10,9 +10,9 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/report"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/bench/perf/report"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // render writes the Markdown section.

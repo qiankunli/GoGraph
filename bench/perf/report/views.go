@@ -30,8 +30,8 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // Kind selects a view. It is a plain value, safe for concurrent use.

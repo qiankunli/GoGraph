@@ -4,7 +4,7 @@ import (
 	"context"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // Component is a strongly connected component. Cyclic is true for a

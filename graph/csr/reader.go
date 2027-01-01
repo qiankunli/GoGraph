@@ -3,7 +3,7 @@ package csr
 import (
 	"iter"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // Nodes enumerates the CSR row domain [0, MaxNodeID), including empty rows.

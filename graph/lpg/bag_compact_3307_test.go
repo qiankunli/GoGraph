@@ -10,8 +10,8 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
-	"github.com/FlavioCFOliveira/GoGraph/internal/scalarseam"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/internal/scalarseam"
 )
 
 // bag_compact_3307_test.go — the 16-byte labelBag and propBag of rmp #3307.

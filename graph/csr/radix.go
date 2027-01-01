@@ -48,7 +48,7 @@ package csr
 import (
 	"math"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // radixSortCutoff is the run length above which [OrderRuns] uses

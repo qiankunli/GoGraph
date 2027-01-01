@@ -6,7 +6,7 @@ import (
 
 	"github.com/antlr4-go/antlr/v4"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/parser/gen"
+	"github.com/qiankunli/GoGraph/cypher/parser/gen"
 )
 
 // freshStreamDiagnostic is the second stage as it stood before rmp #2853: a

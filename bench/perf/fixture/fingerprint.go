@@ -18,8 +18,8 @@ import (
 	"regexp"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // FileSum is one file of a store fixture: its slash-separated path relative

@@ -27,14 +27,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/feed"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/graphcore/csrfix"
-	"github.com/FlavioCFOliveira/GoGraph/ds"
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
-	"github.com/FlavioCFOliveira/GoGraph/graph/csr"
-	"github.com/FlavioCFOliveira/GoGraph/graph/generation"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/feed"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/graphcore/csrfix"
+	"github.com/qiankunli/GoGraph/ds"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph/csr"
+	"github.com/qiankunli/GoGraph/graph/generation"
 )
 
 // Core is the family state CoreEdges opens: the edge feed, the adjacency list

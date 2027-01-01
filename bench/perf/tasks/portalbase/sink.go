@@ -4,9 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/store/bulkimport"
-	"github.com/FlavioCFOliveira/GoGraph/store/txn"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/store/bulkimport"
+	"github.com/qiankunli/GoGraph/store/txn"
 )
 
 // discardSink receives a load and writes nothing: the parse task measures the

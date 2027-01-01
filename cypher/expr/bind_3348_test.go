@@ -26,10 +26,10 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/funcs"
-	"github.com/FlavioCFOliveira/GoGraph/internal/exprseam"
+	"github.com/qiankunli/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/funcs"
+	"github.com/qiankunli/GoGraph/internal/exprseam"
 )
 
 // bindNames is the bound layout of these tests, in slot order. c1 and c2 are

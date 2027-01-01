@@ -36,8 +36,8 @@ import (
 	"hash/crc32"
 	"io"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
-	"github.com/FlavioCFOliveira/GoGraph/internal/snaprestore"
+	"github.com/qiankunli/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/internal/snaprestore"
 )
 
 // restoreReadBuffer is the size of the buffered reader a streamed restore

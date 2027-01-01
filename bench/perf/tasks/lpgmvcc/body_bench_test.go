@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // BenchmarkNodeCreateBody (rmp #3285) compares what one measured NodeCreate

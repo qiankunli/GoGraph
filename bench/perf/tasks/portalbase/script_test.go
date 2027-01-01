@@ -3,7 +3,7 @@ package portalbase_test
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/perftest"
+	"github.com/qiankunli/GoGraph/bench/perf/perftest"
 )
 
 // TestScriptsDoIdenticalWork runs the shipped scripts on the synthetic

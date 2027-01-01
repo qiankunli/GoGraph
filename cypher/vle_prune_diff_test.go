@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ir"
+	"github.com/qiankunli/GoGraph/cypher/ir"
 )
 
 // prunedVLECount reports how many variable-length expands of q's plan the

@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // dst_index_test.go — the destination-ordered slot read of rmp #3340.

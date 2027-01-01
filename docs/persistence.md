@@ -1893,7 +1893,7 @@ There are two ways to satisfy it, and one of them is built in:
 
 ### `store.DB` — the composed owner
 
-`store.DB` (package `github.com/FlavioCFOliveira/GoGraph/store`)
+`store.DB` (package `github.com/qiankunli/GoGraph/store`)
 bundles the WAL writer and the optional checkpointer and runs exactly
 that order in `DB.Close` / `DB.CloseCtx`, idempotently and safely under
 concurrent callers, so each embedder does not re-derive (and risk

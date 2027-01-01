@@ -8,7 +8,7 @@ package cypher
 import (
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ast"
 )
 
 // elemPredicateSplit is the WHERE of a shortest-path binding split by

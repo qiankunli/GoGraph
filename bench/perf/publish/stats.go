@@ -16,7 +16,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // Operation classes of the generated benchmark names.

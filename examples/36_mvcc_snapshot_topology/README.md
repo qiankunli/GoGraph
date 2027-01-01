@@ -260,7 +260,7 @@ go tool trace trace.out
 GODEBUG=gctrace=1 go run ./examples/36_mvcc_snapshot_topology/ -spokes 4000
 
 # Which GoGraph paths this example actually drives.
-go test -run TestRun -coverpkg=github.com/FlavioCFOliveira/GoGraph/... \
+go test -run TestRun -coverpkg=github.com/qiankunli/GoGraph/... \
   -coverprofile cover.out ./examples/36_mvcc_snapshot_topology/
 go tool cover -func cover.out | tail -20
 ```

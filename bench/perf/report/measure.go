@@ -4,7 +4,7 @@ import (
 	"cmp"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // timedSpan is the window of a record's measured work on the run timeline

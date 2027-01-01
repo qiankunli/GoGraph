@@ -23,9 +23,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/cli"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/report"
-	"github.com/FlavioCFOliveira/GoGraph/internal/testbin"
+	"github.com/qiankunli/GoGraph/bench/perf/cli"
+	"github.com/qiankunli/GoGraph/bench/perf/report"
+	"github.com/qiankunli/GoGraph/internal/testbin"
 )
 
 // Run runs script through gograph-bench run with -data t.TempDir(), -out a

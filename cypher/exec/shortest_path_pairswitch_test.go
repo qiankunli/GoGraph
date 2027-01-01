@@ -14,7 +14,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/expr"
 )
 
 func TestShortestPath_ReInitOverADifferentPairMatchesAFreshOperator(t *testing.T) {

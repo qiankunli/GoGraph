@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"math"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/graphcore/csrfix"
-	"github.com/FlavioCFOliveira/GoGraph/search/flow"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/graphcore/csrfix"
+	"github.com/qiankunli/GoGraph/search/flow"
 )
 
 // flowCase is the flow problem a fixture defines: arc k has capacity

@@ -6,7 +6,7 @@ import (
 	"maps"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // CheckReader checks a fixed reader against a fixture with comparable edge

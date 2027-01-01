@@ -88,7 +88,7 @@ package exec
 // once per outer row, possibly over another adjacency snapshot — and whenever
 // the anchor changes, so its memory is bounded by one BFS of the snapshot.
 
-import "github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+import "github.com/qiankunli/GoGraph/cypher/expr"
 
 // spTree is one incremental BFS tree. ShortestPath uses pred; AllShortestPaths
 // uses preds and dist.

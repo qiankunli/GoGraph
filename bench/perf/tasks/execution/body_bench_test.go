@@ -5,8 +5,8 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/cypher"
 )
 
 // BenchmarkReadBody (rmp #3277 F5) compares what one measured CypherQuery

@@ -21,9 +21,9 @@ import (
 	"context"
 	"sync/atomic"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/exec"
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/internal/memtrack"
+	"github.com/qiankunli/GoGraph/cypher/exec"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/internal/memtrack"
 )
 
 // stmtLife owns, or borrows, one statement's read snapshot.

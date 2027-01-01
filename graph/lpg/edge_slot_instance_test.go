@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgbuild"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgrestore"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/internal/lpgbuild"
+	"github.com/qiankunli/GoGraph/internal/lpgrestore"
 )
 
 // cellOf returns the label cell of the slot of handle on src -> dst.

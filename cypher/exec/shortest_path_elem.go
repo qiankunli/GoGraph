@@ -63,7 +63,7 @@ package exec
 // and replays the unpruned #1786 search with the full predicate, so a query
 // whose predicate errors behaves as it did before pruning existed.
 
-import "github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+import "github.com/qiankunli/GoGraph/cypher/expr"
 
 // elemFilter holds the per-element admission predicates of one operator and
 // their per-input-row memo. It is owned by a single operator and, like it, is

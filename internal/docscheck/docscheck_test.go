@@ -16,7 +16,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // repoRoot walks up from the test's working directory until it finds the
@@ -100,12 +100,12 @@ func TestREADMECurrentReleaseMatchesLatest(t *testing.T) {
 		t.Errorf("README Status names %s as the current release, but the latest release-notes file is %s; update the README Status block", m[1], latest)
 	}
 	// The README should also point users at the matching release notes and
-	// the matching go get pin.
+	// the install command for the branch that declares the fork module.
 	if !strings.Contains(readme, "release-notes/"+latest+".md") {
 		t.Errorf("README does not link release-notes/%s.md", latest)
 	}
-	if !strings.Contains(readme, "@"+latest) {
-		t.Errorf("README `go get` line does not pin @%s", latest)
+	if !strings.Contains(readme, "go get github.com/qiankunli/GoGraph@release") {
+		t.Error("README must install the release branch of the fork")
 	}
 }
 

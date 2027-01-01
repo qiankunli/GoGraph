@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // MetricPrefix is the path segment that starts the benchmark name of every

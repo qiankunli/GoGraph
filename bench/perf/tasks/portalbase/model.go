@@ -4,7 +4,7 @@ import (
 	"math"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // Node labels of docs/benchmarks/portalbase-dataset.md § 5.2.

@@ -7,8 +7,8 @@ import (
 	"cmp"
 	"slices"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/graph/mvcc"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph/mvcc"
 )
 
 // The two high bits of a slot label value are reserved by the higher layer's

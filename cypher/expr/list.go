@@ -19,7 +19,7 @@ package expr
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ast"
 )
 
 // evalSlice evaluates a [ast.SliceExpr]: expr[from..to].

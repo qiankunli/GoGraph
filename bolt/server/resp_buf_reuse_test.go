@@ -16,8 +16,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bolt/packstream"
-	proto "github.com/FlavioCFOliveira/GoGraph/bolt/proto"
+	"github.com/qiankunli/GoGraph/bolt/packstream"
+	proto "github.com/qiankunli/GoGraph/bolt/proto"
 )
 
 // TestSendResponse_ReusesConnectionEncoder asserts that a stream of responses

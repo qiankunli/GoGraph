@@ -7,8 +7,8 @@ package lpg
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgrestore"
+	"github.com/qiankunli/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/internal/lpgrestore"
 )
 
 // edgeSlotRelTypeRestore is one per-slot relationship type assignment applied

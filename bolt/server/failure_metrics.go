@@ -22,7 +22,7 @@ package server
 import (
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 const (

@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // TestDeserialize_AllocsPerEntry pins the per-entry allocation of hydrating an

@@ -21,7 +21,7 @@ package cypher_test
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/cypher"
 )
 
 func benchColumnarProjectChunk(b *testing.B, n int) {

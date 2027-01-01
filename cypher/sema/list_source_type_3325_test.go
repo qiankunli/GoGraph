@@ -12,8 +12,8 @@ package sema_test
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/parser"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/sema"
+	"github.com/qiankunli/GoGraph/cypher/parser"
+	"github.com/qiankunli/GoGraph/cypher/sema"
 )
 
 func TestListSourceType3325(t *testing.T) {

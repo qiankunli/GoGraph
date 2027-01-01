@@ -16,8 +16,8 @@ package exec
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/internal/proptype"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/internal/proptype"
 )
 
 // RegisterPropertyType adds a property-type constraint on (label, prop)

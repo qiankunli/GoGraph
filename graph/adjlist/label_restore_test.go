@@ -4,8 +4,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/mvcc"
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgrestore"
+	"github.com/qiankunli/GoGraph/graph/mvcc"
+	"github.com/qiankunli/GoGraph/internal/lpgrestore"
 )
 
 // TestAdjList_SetEdgeLabelSlotsIfFree_Outcomes pins the per-write rule of the

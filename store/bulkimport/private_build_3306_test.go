@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 func TestBuilder_PrivateBuildHandsOutAVersionedGraph(t *testing.T) {

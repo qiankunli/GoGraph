@@ -13,7 +13,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf"
 )
 
 // Mount describes the filesystem holding a directory. MountPoint and FSType
@@ -280,7 +280,7 @@ func (h *Header) Text() string {
 // requires, the processor model on a "cpu:" line as go test writes it.
 func (h *Header) benchConfig() [][2]string {
 	kv := [][2]string{
-		{"goos", h.GOOS}, {"goarch", h.GOARCH}, {"cpu", h.CPU}, {"pkg", "github.com/FlavioCFOliveira/GoGraph/bench/perf"},
+		{"goos", h.GOOS}, {"goarch", h.GOARCH}, {"cpu", h.CPU}, {"pkg", "github.com/qiankunli/GoGraph/bench/perf"},
 		{"script", h.Script}, {"script-sha256", h.ScriptSHA256}, {"commit", h.Commit},
 		{"dirty", dirtyText(h.Dirty)}, {"commit-source", h.CommitSource}, {"go", h.GoVersion},
 		{"gomaxprocs", strconv.Itoa(h.GOMAXPROCS)}, {"numcpu", strconv.Itoa(h.NumCPU)},

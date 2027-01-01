@@ -5,18 +5,21 @@ designed to scale from in-memory graphs to graphs that exceed RAM.
 
 ## Fork usage
 
-In [qiankunli/GoGraph](https://github.com/qiankunli/GoGraph), `main` tracks upstream.
-The `release` branch adds `community.WeightedLeiden` and `search.ReversePostorder`,
-including their cancellable variants. Keep the upstream imports and pin the
-fork in the consuming module:
+The `release` branch is the Go module `github.com/qiankunli/GoGraph`.
+Install it from that branch and import packages such as
+`github.com/qiankunli/GoGraph/search` directly.
 
 ```sh
-version=$(go list -m -f '{{.Version}}' github.com/qiankunli/GoGraph@release)
-go mod edit -replace="github.com/FlavioCFOliveira/GoGraph=github.com/qiankunli/GoGraph@$version"
-go mod tidy
+go get github.com/qiankunli/GoGraph@release
 ```
 
-## Status
+Go records the resolved commit in your `go.mod`. When migrating from a
+previous fork pin, update the imports and remove the old replacement.
+The fork provides [read-only graph views](docs/read-only-graph.md),
+[traversal and component ordering](docs/algorithms.md#ordering-a-reader)
+and weighted Leiden. The `main` branch tracks upstream.
+
+## Upstream baseline
 
 **Current release: `v0.19.0`.** This is the project's **twenty-sixth
 release**, published at a pre-1.0 baseline: under Semantic Versioning a
@@ -51,9 +54,7 @@ openCypher TCK-compliant at the execution level** (**3 897/3 897
 scenarios**; `tckExecutionBaseline` is unchanged) and **100 %
 ACID-compliant**.
 
-The module uses the conventional Go path
-`github.com/FlavioCFOliveira/GoGraph` and is fetchable with
-`go get github.com/FlavioCFOliveira/GoGraph@v0.19.0`. See
+The following release notes describe the upstream baseline. See
 [CHANGELOG.md](CHANGELOG.md) and
 [release-notes/v0.19.0.md](release-notes/v0.19.0.md) for the full release
 narrative, the behaviour changes a caller must know about, and what the
@@ -61,46 +62,46 @@ release does **not** establish.
 
 ### Core graph (`graph/`)
 
-- `github.com/FlavioCFOliveira/GoGraph/graph` — generic node identifiers and the `Graph[N, W]`
+- `github.com/qiankunli/GoGraph/graph` — generic node identifiers and the `Graph[N, W]`
   contract.
-- `github.com/FlavioCFOliveira/GoGraph/graph/adjlist` — mutable, sharded adjacency-list backend
+- `github.com/qiankunli/GoGraph/graph/adjlist` — mutable, sharded adjacency-list backend
   with copy-on-write snapshots and lock-free reads. It stores a directed
   multigraph: every edge is one directed relationship, and parallel edges and
   self-loops are kept. Every edge slot carries a stable identity, and adjacency
   is versioned inside the immutable entry so a snapshot resolves it at one
   instant.
-- `github.com/FlavioCFOliveira/GoGraph/graph/mvcc` — the concurrency-control substrate: a
+- `github.com/qiankunli/GoGraph/graph/mvcc` — the concurrency-control substrate: a
   transaction clock and shared commit records, a contiguous commit frontier,
   the reclamation horizon and watermark, `Gate` (a weak/strong admission gate),
   and `ErrSerializationConflict`. New in `v0.11.0`; MVCC is the module's only
   concurrency-control mechanism and is armed by `lpg.New`.
-- `github.com/FlavioCFOliveira/GoGraph/graph/csr` — immutable Compressed Sparse Row view for
+- `github.com/qiankunli/GoGraph/graph/csr` — immutable Compressed Sparse Row view for
   read-mostly analytics; `BuildSymmetric` projects it to the undirected view that
   undirected algorithms read.
-- `github.com/FlavioCFOliveira/GoGraph/graph/generation` — atomic pointer swap for snapshot
+- `github.com/qiankunli/GoGraph/graph/generation` — atomic pointer swap for snapshot
   rotation across readers/writers.
-- `github.com/FlavioCFOliveira/GoGraph/graph/lpg` — Labelled Property Graph model (vertex and
+- `github.com/qiankunli/GoGraph/graph/lpg` — Labelled Property Graph model (vertex and
   edge labels, typed properties; `PropertyValue` covers string,
   int64, float64, bool, time.Time, []byte, list ([]PropertyValue), temporal (`Temporal`) and point (`Point`)).
-- `github.com/FlavioCFOliveira/GoGraph/graph/lpg/schema` — optional type schema with `Validate`.
-- `github.com/FlavioCFOliveira/GoGraph/graph/index` — `Manager` coordinating named indexes and
+- `github.com/qiankunli/GoGraph/graph/lpg/schema` — optional type schema with `Validate`.
+- `github.com/qiankunli/GoGraph/graph/index` — `Manager` coordinating named indexes and
   fanning out `Change` events to subscribers.
-- `github.com/FlavioCFOliveira/GoGraph/graph/index/label` — Roaring-bitmap inverted label index.
-- `github.com/FlavioCFOliveira/GoGraph/graph/index/hash` — sharded hash exact-match property
+- `github.com/qiankunli/GoGraph/graph/index/label` — Roaring-bitmap inverted label index.
+- `github.com/qiankunli/GoGraph/graph/index/hash` — sharded hash exact-match property
   index.
-- `github.com/FlavioCFOliveira/GoGraph/graph/index/btree` — order-preserving B+ tree range
+- `github.com/qiankunli/GoGraph/graph/index/btree` — order-preserving B+ tree range
   property index (backs the Cypher range-predicate index seek).
-- `github.com/FlavioCFOliveira/GoGraph/graph/index/bsi` — bit-sliced index over one integer
+- `github.com/qiankunli/GoGraph/graph/index/bsi` — bit-sliced index over one integer
   node property: range predicates and `sum`, `min`, `max` and `count` answered by bitmap
   arithmetic (backs `OPTIONS {indexType: 'bsi'}`).
-- `github.com/FlavioCFOliveira/GoGraph/graph/index/relprop` — relationship-property index over
+- `github.com/qiankunli/GoGraph/graph/index/relprop` — relationship-property index over
   one (relationship type, property) pair, and the relationship-type (LOOKUP) index.
-- `github.com/FlavioCFOliveira/GoGraph/graph/query` — fluent `MATCH`-style pattern engine.
-- `github.com/FlavioCFOliveira/GoGraph/graph/io/csv` · `graph/io/graphml` · `graph/io/dot` ·
+- `github.com/qiankunli/GoGraph/graph/query` — fluent `MATCH`-style pattern engine.
+- `github.com/qiankunli/GoGraph/graph/io/csv` · `graph/io/graphml` · `graph/io/dot` ·
   `graph/io/jsonl` — interchange formats for CSV, GraphML, DOT,
   and JSON Lines.
-- `github.com/FlavioCFOliveira/GoGraph/ds` — disjoint-set (union-find) primitive.
-- `github.com/FlavioCFOliveira/GoGraph/metrics` — the observability seam: `SetBackend` plus
+- `github.com/qiankunli/GoGraph/ds` — disjoint-set (union-find) primitive.
+- `github.com/qiankunli/GoGraph/metrics` — the observability seam: `SetBackend` plus
   counters, gauges, latency histograms and `Time`. Every cache, pool and bounded
   queue publishes utilisation through it, as does the MVCC substrate (writers in
   flight, outcomes, conflicts by store, version-chain depth, vacuum latency,
@@ -108,38 +109,38 @@ release does **not** establish.
 
 ### Search and analytics (`search/`)
 
-- `github.com/FlavioCFOliveira/GoGraph/search` — traversal and path-finding algorithms (BFS,
+- `github.com/qiankunli/GoGraph/search` — traversal and path-finding algorithms (BFS,
   iterative DFS, reverse postorder, Dijkstra, Bellman-Ford, A\*, bidirectional BFS,
   Yen k-shortest, topological sort (Kahn), Tarjan SCC, biconnected
   components, Eulerian path, APSP).
-- `github.com/FlavioCFOliveira/GoGraph/search/centrality` — Brandes betweenness, PageRank
+- `github.com/qiankunli/GoGraph/search/centrality` — Brandes betweenness, PageRank
   (parallel pull-formulation over a reverse-CSR on large graphs,
   bit-identical to the serial path), personalised PageRank.
-- `github.com/FlavioCFOliveira/GoGraph/search/community` — Leiden, weighted Leiden, label propagation.
-- `github.com/FlavioCFOliveira/GoGraph/search/flow` — Dinic, Edmonds-Karp, push-relabel,
+- `github.com/qiankunli/GoGraph/search/community` — Leiden, weighted Leiden, label propagation.
+- `github.com/qiankunli/GoGraph/search/flow` — Dinic, Edmonds-Karp, push-relabel,
   Stoer-Wagner, min-cost max-flow.
-- `github.com/FlavioCFOliveira/GoGraph/search/extern` — semi-external BFS and PageRank over
+- `github.com/qiankunli/GoGraph/search/extern` — semi-external BFS and PageRank over
   Tier 2 csrfile readers.
 
 ### Storage and persistence (`store/`)
 
-- `github.com/FlavioCFOliveira/GoGraph/store/wal` — Write-Ahead Log with CRC32C framing.
-- `github.com/FlavioCFOliveira/GoGraph/store/snapshot` — atomic on-disk snapshot directories.
-- `github.com/FlavioCFOliveira/GoGraph/store/txn` — transactional API
+- `github.com/qiankunli/GoGraph/store/wal` — Write-Ahead Log with CRC32C framing.
+- `github.com/qiankunli/GoGraph/store/snapshot` — atomic on-disk snapshot directories.
+- `github.com/qiankunli/GoGraph/store/txn` — transactional API
   (Begin/Commit/Rollback). **Independent write transactions run concurrently**:
   the single-writer semaphore was retired in `v0.11.0`, so a write-write
   collision is *detected* by MVCC first-updater-wins and returned as a retriable
   error wrapping `mvcc.ErrSerializationConflict`, rather than prevented by
   exclusion.
-- `github.com/FlavioCFOliveira/GoGraph/store/checkpoint` — background WAL → snapshot folder.
-- `github.com/FlavioCFOliveira/GoGraph/store/recovery` — snapshot + WAL replay on open.
-- `github.com/FlavioCFOliveira/GoGraph/store/csrfile` — mmap-backed Tier 2 CSR file format,
+- `github.com/qiankunli/GoGraph/store/checkpoint` — background WAL → snapshot folder.
+- `github.com/qiankunli/GoGraph/store/recovery` — snapshot + WAL replay on open.
+- `github.com/qiankunli/GoGraph/store/csrfile` — mmap-backed Tier 2 CSR file format,
   writer, reader, `Reinterpret` zero-copy helper, deterministic
   fixture generator.
-- `github.com/FlavioCFOliveira/GoGraph/store/bulk` — high-throughput bulk loader bypassing
+- `github.com/qiankunli/GoGraph/store/bulk` — high-throughput bulk loader bypassing
   the WAL. Adjacency only: no labels, no properties, and its output is a Tier 2
   csrfile rather than a store.
-- `github.com/FlavioCFOliveira/GoGraph/store/bulkimport` — offline bulk **import**: builds a
+- `github.com/qiankunli/GoGraph/store/bulkimport` — offline bulk **import**: builds a
   labelled property graph and publishes it as a store snapshot, so
   `recovery.Open` reads it back with no WAL. Loads 20 000 nodes and 200 000 edges
   in **0.28 s** of process wall clock (a 233 ms import phase, 0.86 M edges/s) —
@@ -156,30 +157,30 @@ release does **not** establish.
 
 ### Cypher engine (`cypher/`)
 
-- `github.com/FlavioCFOliveira/GoGraph/cypher` — openCypher-compatible parser, planner, and
+- `github.com/qiankunli/GoGraph/cypher` — openCypher-compatible parser, planner, and
   execution engine; WAL-durable writes via `NewEngineWithStore`. An explicit read
   transaction (`BeginReadTx`) is **snapshot isolated across all of its
   statements**; an explicit write transaction (`BeginTx`) holds no lock, so two
   clients can hold open write transactions and both make progress.
   `Engine.NewSession` returns a `Session` giving **read-your-own-writes** across
   transactions.
-- `github.com/FlavioCFOliveira/GoGraph/cypher/parser` · `cypher/ast` · `cypher/sema` ·
+- `github.com/qiankunli/GoGraph/cypher/parser` · `cypher/ast` · `cypher/sema` ·
   `cypher/ir` · `cypher/exec` — parser-to-execution
   pipeline with plan-cache, `EXPLAIN` of the **physical** plan, `PROFILE` with
   per-operator rows, time, db-hits, rows-removed-by-filter and the planner's
   estimate beside the measurement — an uncounted db-hits figure renders `?`,
   never `0` — and per-statement write-effect counters (`Result.Counters`).
-- `github.com/FlavioCFOliveira/GoGraph/cypher/funcs` · `cypher/procs` — built-in functions and
+- `github.com/qiankunli/GoGraph/cypher/funcs` · `cypher/procs` — built-in functions and
   procedures.
-- `github.com/FlavioCFOliveira/GoGraph/cypher/tck` — openCypher TCK harness (parser 100 %,
+- `github.com/qiankunli/GoGraph/cypher/tck` — openCypher TCK harness (parser 100 %,
   execution 100 % — 3 897/3 897 scenarios; see
   [docs/tck/DIVERGENCES.md](docs/tck/DIVERGENCES.md)).
 
 ### Bolt server (`bolt/`)
 
-- `github.com/FlavioCFOliveira/GoGraph/bolt/proto` · `bolt/packstream` — Bolt v5 protocol and
+- `github.com/qiankunli/GoGraph/bolt/proto` · `bolt/packstream` — Bolt v5 protocol and
   PackStream encoding (v5.0–v5.6 preferred; v4.4 fallback).
-- `github.com/FlavioCFOliveira/GoGraph/bolt/server` — TCP server compatible with
+- `github.com/qiankunli/GoGraph/bolt/server` — TCP server compatible with
   `neo4j-go-driver` v5 and `cypher-shell`, with TLS certificate
   hot-reload and graceful shutdown. Nodes, relationships and paths are sent as
   Bolt **structures** (so the official driver materialises them as
@@ -282,9 +283,9 @@ package main
 import (
 	"fmt"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
-	"github.com/FlavioCFOliveira/GoGraph/graph/csr"
-	"github.com/FlavioCFOliveira/GoGraph/search"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph/csr"
+	"github.com/qiankunli/GoGraph/search"
 )
 
 func main() {

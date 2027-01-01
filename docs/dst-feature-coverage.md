@@ -5511,7 +5511,7 @@ and the `nv-swarm-overlap` straddle count (rmp #2596), both in
   "DST-covered" are different claims. VERIFIED by an `os.walk`+`re` sweep of every
   `.go` file in the tree (not by `grep`, which on the reference host can return a
   silent empty result — an empty match is not evidence of absence): exactly four
-  files import `github.com/FlavioCFOliveira/GoGraph/ds`, namely `search/wcc.go`,
+  files import `github.com/qiankunli/GoGraph/ds`, namely `search/wcc.go`,
   `search/wcc_parallel.go`, `search/kruskal.go` and `ds/example_test.go`. Nothing
   under `internal/sim/` imports it or names either of its types, so **no scenario
   drives it directly**.

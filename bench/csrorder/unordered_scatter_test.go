@@ -3,7 +3,7 @@ package csrorder
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph"
+	"github.com/qiankunli/GoGraph/graph"
 )
 
 // unordered_scatter_test.go — the guard that the "unordered" arm really is

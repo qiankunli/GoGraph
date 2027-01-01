@@ -39,14 +39,14 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/feed"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/fixture"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/durability"
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
-	"github.com/FlavioCFOliveira/GoGraph/cypher/exec"
-	"github.com/FlavioCFOliveira/GoGraph/graph/csr"
-	"github.com/FlavioCFOliveira/GoGraph/graph/query"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/feed"
+	"github.com/qiankunli/GoGraph/bench/perf/fixture"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/durability"
+	"github.com/qiankunli/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/cypher/exec"
+	"github.com/qiankunli/GoGraph/graph/csr"
+	"github.com/qiankunli/GoGraph/graph/query"
 )
 
 // Property names registered by Register.
@@ -72,7 +72,7 @@ const (
 )
 
 // modulePath identifies the repository root when resolving relative paths.
-const modulePath = "module github.com/FlavioCFOliveira/GoGraph"
+const modulePath = "module github.com/qiankunli/GoGraph"
 
 // ErrNoEngine is returned by a task run before CypherEngine.
 var ErrNoEngine = errors.New("execution: no CypherEngine state; run CypherEngine first")

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/lpgrestore"
+	"github.com/qiankunli/GoGraph/internal/lpgrestore"
 )
 
 // TestSlotOfHandle_IndexAndScan: the by-handle lookups answer the same through

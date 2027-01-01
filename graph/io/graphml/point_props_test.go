@@ -3,7 +3,7 @@ package graphml
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // TestPointPropertyCodec_2048 pins the GraphML form of a PropPoint: attr.type

@@ -10,7 +10,7 @@ package cypher_test
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/cypher/expr"
 )
 
 func TestUnaliasedColumnIsSourceText_3213(t *testing.T) {

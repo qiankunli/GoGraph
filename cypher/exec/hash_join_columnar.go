@@ -65,8 +65,8 @@ package exec
 import (
 	"context"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/expr"
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/cypher/expr"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // ColumnarHashJoin is the [ChunkProducer] equi-join operator described in the

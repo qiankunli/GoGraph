@@ -3,7 +3,7 @@ package portalbase_test
 import (
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/tasks/portalbase"
+	"github.com/qiankunli/GoGraph/bench/perf/tasks/portalbase"
 )
 
 // TestQuestionsSectionF: Q085–Q096 on the synthetic sample, every golden item.

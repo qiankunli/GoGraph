@@ -77,7 +77,7 @@ import (
 	"sync/atomic"
 	"unsafe"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/adjlist"
+	"github.com/qiankunli/GoGraph/graph/adjlist"
 )
 
 // Directory flags of a frozen column.

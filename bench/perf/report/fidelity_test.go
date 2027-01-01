@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/stats"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/stats"
 )
 
 // Regression tests of the final verification audit of the report outputs
@@ -276,7 +276,7 @@ func TestHeaderCarriesCPUAndModuleCommit(t *testing.T) {
 	}
 	root := moduleDir()
 	mod, err := os.ReadFile(filepath.Join(root, "go.mod")) //nolint:gosec // G304: the module's own go.mod
-	if err != nil || !bytes.HasPrefix(mod, []byte("module github.com/FlavioCFOliveira/GoGraph\n")) {
+	if err != nil || !bytes.HasPrefix(mod, []byte("module github.com/qiankunli/GoGraph\n")) {
 		t.Fatalf("moduleDir %q is not the module root: %v", root, err)
 	}
 }

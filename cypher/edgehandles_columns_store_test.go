@@ -27,8 +27,8 @@ import (
 
 	"github.com/klauspost/compress/zstd"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
-	"github.com/FlavioCFOliveira/GoGraph/store/snapshot"
+	"github.com/qiankunli/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/store/snapshot"
 )
 
 // ehShape is one relationship shape of the #3138 fixtures: the properties each

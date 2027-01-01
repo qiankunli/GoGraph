@@ -13,8 +13,8 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/bolt/packstream"
-	proto "github.com/FlavioCFOliveira/GoGraph/bolt/proto"
+	"github.com/qiankunli/GoGraph/bolt/packstream"
+	proto "github.com/qiankunli/GoGraph/bolt/proto"
 )
 
 // encodeRequestBytes returns the PackStream bytes of one Bolt request.

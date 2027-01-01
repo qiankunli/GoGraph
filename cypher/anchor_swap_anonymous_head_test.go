@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ir"
+	"github.com/qiankunli/GoGraph/cypher/ir"
 )
 
 // normaliseAnon replaces a synthetic `__anon_N` name by `__anon_#`, so two plans

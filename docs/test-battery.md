@@ -70,7 +70,7 @@ small one completely.
 
 ## The Shape interface and `internal/shapegen`
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/shapegen`
+Package: `github.com/qiankunli/GoGraph/internal/shapegen`
 
 Every graph shape is represented by the `Shape` interface, which is
 generic on the node type `N` and the edge weight type `W` so it can
@@ -197,7 +197,7 @@ carries a SHA-256 yet, so all three currently verify by MD5.
 
 ## Invariant checkers (`internal/invariants`)
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/invariants`
+Package: `github.com/qiankunli/GoGraph/internal/invariants`
 
 | Function | What it checks | Counter-example on failure |
 |---|---|---|
@@ -229,7 +229,7 @@ to paper coverage.
 
 ### `internal/testfs`
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/testfs`
+Package: `github.com/qiankunli/GoGraph/internal/testfs`
 
 `FaultFile` wraps `*os.File` with configurable fault injection. It
 implements `testfs.File`, the minimal filesystem interface used by the
@@ -266,7 +266,7 @@ runner.
 
 #### `internal/crashpoint`
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/crashpoint`
+Package: `github.com/qiankunli/GoGraph/internal/crashpoint`
 
 The production-callable half. It holds the `Breakpoint` hook and three
 environment-variable constants (`EnvCrashAt` = `GOGRAPH_CRASH_AT`,
@@ -317,7 +317,7 @@ The breakpoints compiled into production packages are
 
 #### `internal/crashinject`
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/crashinject`
+Package: `github.com/qiankunli/GoGraph/internal/crashinject`
 
 The subprocess crash harness. It re-exports `Breakpoint`, `EnvCrashAt`,
 and `EnvCrashDir` from `crashpoint` so existing call sites keep working
@@ -369,7 +369,7 @@ and one no second breakpoint name would express honestly (rmp #2310).
 
 ### `internal/subproc`
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/subproc`
+Package: `github.com/qiankunli/GoGraph/internal/subproc`
 
 TestMain-pattern subprocess helper for deterministic cross-process tests.
 
@@ -390,7 +390,7 @@ out, _, err := subproc.Run(t, "open-snapshot", snapshotPath)
 
 ## Golden-file helper (`internal/goldens`)
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/goldens`
+Package: `github.com/qiankunli/GoGraph/internal/goldens`
 
 ```go
 goldens.Assert(t, "testdata/output.golden", got)
@@ -403,7 +403,7 @@ in `TestMain` to gate conditional generation logic.
 
 ### Isolation harness (`internal/isolationtest`)
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/isolationtest`
+Package: `github.com/qiankunli/GoGraph/internal/isolationtest`
 
 The scripted, **exhaustive**, deterministic counterpart of the randomised DST
 battery, modelled on PostgreSQL's `src/test/isolation` (read at commit
@@ -435,7 +435,7 @@ new spec: [docs/isolation-harness.md](isolation-harness.md).
 
 ### Anomaly classifier (`internal/anomaly`)
 
-Package: `github.com/FlavioCFOliveira/GoGraph/internal/anomaly`
+Package: `github.com/qiankunli/GoGraph/internal/anomaly`
 
 Turns an observed transaction history into a NAMED phenomenon — G0, G1a, G1b,
 G1c, G-single, G-nonadjacent, G2-item — instead of a bare domain symptom, so a
@@ -571,7 +571,7 @@ the migration of the existing ones is tracked as #526.
 If the family has a known topological property, assert it:
 
 ```go
-import "github.com/FlavioCFOliveira/GoGraph/internal/invariants"
+import "github.com/qiankunli/GoGraph/internal/invariants"
 
 invariants.AssertConnected(t, g)     // connected families
 invariants.AssertDAG(t, g)           // DAG families
@@ -588,7 +588,7 @@ package shapegen
 import (
     "testing"
 
-    "github.com/FlavioCFOliveira/GoGraph/internal/invariants"
+    "github.com/qiankunli/GoGraph/internal/invariants"
 )
 
 func TestMyFamily_Soak(t *testing.T) {

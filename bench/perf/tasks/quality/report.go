@@ -15,8 +15,8 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf"
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/report"
+	"github.com/qiankunli/GoGraph/bench/perf"
+	"github.com/qiankunli/GoGraph/bench/perf/report"
 )
 
 // TSVFile is the output file name inside the run's out directory.

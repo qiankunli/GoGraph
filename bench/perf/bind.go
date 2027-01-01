@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/bench/perf/script"
+	"github.com/qiankunli/GoGraph/bench/perf/script"
 )
 
 type literal = script.Literal

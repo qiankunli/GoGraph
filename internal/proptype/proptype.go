@@ -38,7 +38,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // ErrInvalidType is wrapped by every [Parse] error.

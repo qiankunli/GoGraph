@@ -13,7 +13,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher"
+	"github.com/qiankunli/GoGraph/cypher"
 )
 
 // pointLookupSchema mimics the Portal BASE catalog: a uniqueness constraint per

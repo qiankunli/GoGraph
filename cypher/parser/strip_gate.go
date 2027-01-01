@@ -3,7 +3,7 @@ package parser
 import (
 	"strings"
 
-	"github.com/FlavioCFOliveira/GoGraph/cypher/ast"
+	"github.com/qiankunli/GoGraph/cypher/ast"
 )
 
 // autoParamRef is how the rewritten text references an extracted literal.

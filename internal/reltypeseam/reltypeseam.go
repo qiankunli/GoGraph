@@ -40,7 +40,7 @@
 // concurrency contract of the registered read: safe for concurrent use.
 package reltypeseam
 
-import "github.com/FlavioCFOliveira/GoGraph/graph"
+import "github.com/qiankunli/GoGraph/graph"
 
 // SlotTypeFunc is the registered per-slot read: it reports whether the slot of
 // the directed pair (srcID → dstID) whose stable handle is handle and whose

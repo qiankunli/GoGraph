@@ -37,7 +37,7 @@ import (
 	"regexp"
 	"sync"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // Utilisation gauges of the regex cache (rmp #2201): the number of cached

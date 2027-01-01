@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // txQuota caps how many explicit transactions one authenticated principal may

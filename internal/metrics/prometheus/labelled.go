@@ -21,7 +21,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FlavioCFOliveira/GoGraph/internal/metrics"
+	"github.com/qiankunli/GoGraph/internal/metrics"
 )
 
 // seriesKey identifies a labelled series by raw name and canonical label key.

@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/FlavioCFOliveira/GoGraph/graph/lpg"
+	"github.com/qiankunli/GoGraph/graph/lpg"
 )
 
 // TestUniqueSet_SeedTrimsArenaSlack proves that every seed path leaves the
